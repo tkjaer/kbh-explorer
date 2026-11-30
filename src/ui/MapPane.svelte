@@ -201,10 +201,12 @@
       m.touchZoomRotate.disableRotation();
       m.on('load', () => {
         addLayers(m);
-        if (container.clientWidth < 500) {
-          // Keep the (still reachable) attribution collapsed on small screens.
-          container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
-        }
+        m.once('idle', () => {
+          // On small screens keep the attribution collapsed behind its (i) button.
+          if (container.clientWidth < 500) {
+            container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+          }
+        });
         app.mapBounds = bbox(m);
         if (!app.mapView) app.mapView = DEFAULT_VIEW;
         loaded = true;

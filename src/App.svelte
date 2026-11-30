@@ -145,7 +145,9 @@
 {:else}
   <div class="shell">
     <header>
-      <a class="brand" href={app.catalog ? app.hash() : '#/'} onclick={() => (app.route = 'explore')}>📷 {t.appName}</a>
+      <a class="brand" href={app.catalog ? app.hash() : '#/'} onclick={() => (app.route = 'explore')}>
+        📷 <span class="brand-name">{t.appName}</span>
+      </a>
       {#if app.catalog && app.route === 'explore'}
         <button
           class="filters-btn"
@@ -226,6 +228,7 @@
     text-decoration: underline;
   }
   .stats {
+    min-width: 0;
     display: flex;
     gap: 6px;
     align-items: center;
@@ -355,7 +358,8 @@
     }
     .progress,
     .bar,
-    .about {
+    .about,
+    .brand-name {
       display: none;
     }
     header {
