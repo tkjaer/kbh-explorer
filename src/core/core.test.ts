@@ -2,7 +2,15 @@ import { describe, expect, it, vi } from 'vitest';
 import type { PhotoRecord } from '../data/types.ts';
 import { Catalog } from './catalog.ts';
 import { creditLine, formatDate } from './credit.ts';
-import { applyFilters, decadeHistogram, defaultFilters, sortIndices, YEAR_MAX, YEAR_MIN, type Filters } from './filter.ts';
+import {
+  applyFilters,
+  decadeHistogram,
+  defaultFilters,
+  sortIndices,
+  YEAR_MAX,
+  YEAR_MIN,
+  type Filters,
+} from './filter.ts';
 import { FREE_LICENSES, licenseKind } from './license.ts';
 import { DwellTracker, visibleFraction } from './seenTracker.ts';
 import { nearest } from './spatial.ts';
@@ -26,7 +34,14 @@ function fixture() {
   n = 0;
   const records = [
     rec({ title: 'Rådhuspladsen', year: 1900, lat: 55.6759, lon: 12.5691, district: 'Indre By', tags: ['Sporvogn'] }),
-    rec({ title: 'Nyhavn', year: 1950, lat: 55.6798, lon: 12.5907, district: 'Indre By', license: 'Beskyttet af ophavsret' }),
+    rec({
+      title: 'Nyhavn',
+      year: 1950,
+      lat: 55.6798,
+      lon: 12.5907,
+      district: 'Indre By',
+      license: 'Beskyttet af ophavsret',
+    }),
     rec({ title: 'Valby Langgade', year: 1925, yearTo: 1935, lat: 55.665, lon: 12.5, district: 'Valby' }),
     rec({ title: 'Undated interior', creators: [{ name: 'Peter Elfelt (1866 - 1931)', role: 'Fotograf' }] }),
     rec({ title: 'Old map', year: 1700, lat: 55.68, lon: 12.57 }),
@@ -92,7 +107,11 @@ describe('applyFilters', () => {
     const flags = { seen: new Uint8Array(cat.size), starred: new Uint8Array(cat.size) };
     applyFilters(cat, f({ q: 'warmup' }), flags); // builds haystacks
     const t0 = performance.now();
-    const res = applyFilters(cat, f({ q: 'sporvogn gade 12', years: [1900, 1950], area: [12.5, 55.6, 12.6, 55.7] }), flags);
+    const res = applyFilters(
+      cat,
+      f({ q: 'sporvogn gade 12', years: [1900, 1950], area: [12.5, 55.6, 12.6, 55.7] }),
+      flags,
+    );
     const sorted = sortIndices(cat, res, { mode: 'dist', seed: 1, center: [12.55, 55.65] });
     const dt = performance.now() - t0;
     expect(sorted.length).toBeGreaterThan(0);
@@ -135,9 +154,7 @@ describe('nearest', () => {
   it('finds the nearest record that passes the predicate', () => {
     const { cat } = fixture();
     expect(cat.records[nearest(cat, 12.5907, 55.6798, () => true)].title).toBe('Nyhavn');
-    expect(cat.records[nearest(cat, 12.5907, 55.6798, (i) => cat.records[i].title !== 'Nyhavn')].title).toBe(
-      'Old map',
-    );
+    expect(cat.records[nearest(cat, 12.5907, 55.6798, (i) => cat.records[i].title !== 'Nyhavn')].title).toBe('Old map');
     expect(nearest(cat, 12.5, 55.6, () => false)).toBe(-1);
   });
 });
@@ -189,7 +206,11 @@ describe('credit', () => {
   it('builds credit lines per kbhbilleder.dk guidance', () => {
     const base = rec({ title: 'Vesterbrogade 45', year: 1910, institution: 'Københavns Museum' });
     expect(
-      creditLine({ ...base, license: 'Ikke beskyttet af ophavsret - Public Domain', creators: [{ name: 'Peter Elfelt', role: 'Fotograf' }] }),
+      creditLine({
+        ...base,
+        license: 'Ikke beskyttet af ophavsret - Public Domain',
+        creators: [{ name: 'Peter Elfelt', role: 'Fotograf' }],
+      }),
     ).toBe('Vesterbrogade 45, 1910. Fotograf: Peter Elfelt, Københavns Museum');
     expect(
       creditLine({

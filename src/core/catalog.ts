@@ -61,7 +61,8 @@ export class Catalog {
         for (const cr of r.creators) inc(c, cr.name);
         inc(l, r.license);
       }
-      const sorted = (m: Map<string, number>): Counted => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const sorted = (m: Map<string, number>): Counted =>
+        [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       this._facets = { districts: sorted(d), creators: sorted(c), licenses: sorted(l) };
     }
     return this._facets;

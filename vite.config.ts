@@ -14,7 +14,11 @@ function devBookmarklet(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         if (!req.url?.startsWith(`${base}bookmarklet.js`)) return next();
         try {
-          const out = await build({ ...bookmarkletBuildOptions, logLevel: 'warn', build: { ...bookmarkletBuildOptions.build, write: false } });
+          const out = await build({
+            ...bookmarkletBuildOptions,
+            logLevel: 'warn',
+            build: { ...bookmarkletBuildOptions.build, write: false },
+          });
           const outputs = Array.isArray(out) ? out : [out];
           const chunk = outputs.flatMap((o) => ('output' in o ? o.output : [])).find((c) => c.type === 'chunk');
           res.setHeader('content-type', 'text/javascript');

@@ -1,7 +1,20 @@
 import type { PhotoRecord } from '../data/types.ts';
 import { LICENSE_PROTECTED } from './license.ts';
 
-const MONTHS = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+const MONTHS = [
+  'januar',
+  'februar',
+  'marts',
+  'april',
+  'maj',
+  'juni',
+  'juli',
+  'august',
+  'september',
+  'oktober',
+  'november',
+  'december',
+];
 const UNKNOWN = new Set(['ukendt', 'ingen kendt', 'ukendt fotograf', 'fotograf ukendt']);
 
 /** Human-readable dating, e.g. "14. april 1953", "ca. 1902–1917", "1912". Empty string when undated. */

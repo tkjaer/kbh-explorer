@@ -47,9 +47,19 @@ describe('userStore + export/import', () => {
 
   it('merges (earliest seen wins, stars unioned)', () => {
     const a = { seen: new Map([['x-1', 50]]), stars: new Map([['x-1', 1]]), settings: { a: 1 } };
-    const b = { seen: new Map([['x-1', 10], ['x-2', 20]]), stars: new Map([['x-2', 2]]), settings: { b: 2 } };
+    const b = {
+      seen: new Map([
+        ['x-1', 10],
+        ['x-2', 20],
+      ]),
+      stars: new Map([['x-2', 2]]),
+      settings: { b: 2 },
+    };
     const m = mergeUserData(a, b);
-    expect([...m.seen]).toEqual([['x-1', 10], ['x-2', 20]]);
+    expect([...m.seen]).toEqual([
+      ['x-1', 10],
+      ['x-2', 20],
+    ]);
     expect([...m.stars.keys()]).toEqual(['x-1', 'x-2']);
     expect(m.settings).toEqual({ a: 1, b: 2 });
   });

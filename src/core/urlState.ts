@@ -55,7 +55,10 @@ export function encodeViewState(v: ViewState): string {
 }
 
 export function parseRoute(hash: string): Route {
-  const path = hash.replace(/^#/, '').split('?')[0].replace(/^\/+|\/+$/g, '');
+  const path = hash
+    .replace(/^#/, '')
+    .split('?')[0]
+    .replace(/^\/+|\/+$/g, '');
   return path === 'import' ? 'import' : path === 'receive' ? 'receive' : 'explore';
 }
 

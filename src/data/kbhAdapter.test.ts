@@ -13,7 +13,8 @@ import {
 import { validateRecord } from './validate.ts';
 
 const hits = raw as unknown as EsHit[];
-const IMG = 'https://fylr.kbhbilleder.dk/api/v1/objects/uuid/fbae8406-6b7c-4be6-b34f-37fd2153867c/file/id/523563/file_version/name/';
+const IMG =
+  'https://fylr.kbhbilleder.dk/api/v1/objects/uuid/fbae8406-6b7c-4be6-b34f-37fd2153867c/file/id/523563/file_version/name/';
 
 const protectedHit: EsHit = {
   _id: 'kbharkiv-247231',

@@ -1,7 +1,7 @@
-import { defineConfig, type UserConfig } from 'vite';
+import { defineConfig, type InlineConfig } from 'vite';
 
 // Builds the script injected by the loader bookmarklet on kbhbilleder.dk into dist/bookmarklet.js.
-export const bookmarkletBuildOptions: UserConfig = {
+export const bookmarkletBuildOptions: InlineConfig = {
   configFile: false,
   publicDir: false,
   build: {
