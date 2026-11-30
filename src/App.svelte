@@ -76,6 +76,11 @@
       if (e.key === 'Escape') el.blur();
       return;
     }
+    // The large view handles zoom keys first (e.g. Esc resets the zoom before closing).
+    if (app.lightbox && app.lightboxKeys?.(e.key)) {
+      e.preventDefault();
+      return;
+    }
     const handled = (() => {
       switch (e.key) {
         case 'j':

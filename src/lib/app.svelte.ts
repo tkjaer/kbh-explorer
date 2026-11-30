@@ -42,6 +42,8 @@ class AppState {
   currentIdx = $state(-1);
   hoverIdx = $state(-1);
   lightbox = $state(false);
+  /** Key handler of the open large view (zoom/pan); returns true when it consumed the key. Non-reactive. */
+  lightboxKeys: ((key: string) => boolean) | null = null;
   filtersOpen = $state(false);
   /** Feed watches this to scroll a record into view. */
   scrollRequest = $state.raw<{ idx: number; n: number }>({ idx: -1, n: 0 });
