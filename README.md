@@ -1,3 +1,136 @@
 # kbh-explorer
 
-A friendlier way to explore historical photos of Copenhagen from kbhbilleder.dk
+A friendlier way to explore the historical photos of Copenhagen on [kbhbilleder.dk](https://kbhbilleder.dk):
+a scroll feed of photos next to a map that follows along, with "seen" tracking, stars, filters and
+keyboard navigation.
+
+> **Unofficial community tool.** kbh-explorer is not affiliated with, or endorsed by, Københavns Museum,
+> Københavns Stadsarkiv or Frederiksberg Stadsarkiv. All photos and metadata belong to the institutions
+> behind kbhbilleder.dk. This is a personal prototype for testing ideas before talking to the archive.
+
+**Live:** https://tkjaer.github.io/kbh-explorer/
+
+## What it does (step 1)
+
+- **Scroll feed + pinned map.** A virtualized feed of photos (tested with ~176k records). The map pans to the
+  photo you are looking at, highlights it and draws a direction cone when the photo has a heading.
+- **Hover preview on the map.** Hover a point to see a thumbnail. If that photo is on screen in the feed,
+  its card is highlighted too. Click a point to jump the feed to that photo.
+- **Filters:** free text (title, description, tags, place, photographer), a year range slider over a decade
+  histogram, photographer, district, license (one checkbox per value plus a "Free to use" preset),
+  "only this map area", "unseen only" and "starred only". Sort by year, distance from the map centre, or
+  random order.
+- **Seen tracking.** A photo counts as seen once it has been at least 60% visible for 1.5 seconds, or when
+  you open it. Seen photos are dimmed in the feed and grey on the map, and the header shows
+  "Seen X of Y" for the current filter.
+- **Stars** for favourites.
+- **Keyboard:** `j`/`k` next/previous · `s` star · `x` mark seen and go to next · `space`/`enter` open
+  large view · `esc` close · `u` toggle unseen-only · `n` jump to nearest unseen · `/` search.
+- **Large view** with the full image, metadata, a ready-made credit line, the license and a link to the
+  original page on kbhbilleder.dk.
+- **Shareable URLs.** The URL hash holds the map position, filters, sort order and current photo, so a URL
+  is effectively a saved search.
+- **Your data stays local.** Seen and starred photos and settings live in IndexedDB, separate from the
+  cached photo catalog. You can export and import them as a versioned JSON file (merge or replace).
+
+## Getting the photo catalog
+
+kbhbilleder.dk has no public API or data dump yet. Its search endpoint is behind a WAF browser challenge and
+does not allow cross-origin requests, so this site cannot fetch the data itself. Instead:
+
+1. Open **Import & data** in kbh-explorer and drag the **📷 kbh-explorer import** bookmarklet to your
+   bookmarks bar.
+2. Open https://kbhbilleder.dk in another tab and click the bookmarklet.
+3. The bookmarklet loads [`bookmarklet.js`](src/bookmarklet/main.ts) from this site. It pages through the
+   site's own search API from inside your browser session: about 36 requests of 5,000 records, at most
+   roughly one per second, with retries and backoff. It keeps only the fields the explorer needs, with
+   descriptions shortened and tags capped. A small panel shows progress.
+4. Click **Open in kbh-explorer**. The data goes to the explorer tab via `postMessage`. The explorer
+   accepts messages only from `https://kbhbilleder.dk`, validates every record and stores the catalog in
+   IndexedDB. Alternatively, click **Download JSON** and load the file on the Import page.
+
+A full import takes about 3–5 minutes and stores roughly 175k records. To try things out quickly, use the
+**200 sample photos** button. The sample contains free-licensed metadata only.
+
+All knowledge of the source format lives in one adapter module, [`src/data/kbhAdapter.ts`](src/data/kbhAdapter.ts).
+The rest of the app uses a small normalized record type ([`src/data/types.ts`](src/data/types.ts)), so an
+official dump or API could replace the bookmarklet without touching the UI. Each record keeps `modified`,
+and the catalog keeps `maxModified`, so incremental refresh can be added later.
+
+## Licensing, crediting and polite use
+
+- **Images are hotlinked, never copied or re-hosted.** Thumbnails, previews and large versions load directly
+  from kbhbilleder.dk's image server. The repository contains no image files.
+- Every photo view shows the license, the photographer and institution, and a link to the original page
+  (`https://kbhbilleder.dk/{collection}/{id}`).
+- The credit line follows [kbhbilleder.dk/kreditering](https://kbhbilleder.dk/kreditering), e.g.
+  _"Gammel Strand, 1840. Fotograf: Aymard Charles Théodore Neubourg, Københavns Museum"_. Copyrighted
+  photos use the "Fotograf: © Navn. Institution" form.
+- License notes link to [Rettigheder og brug](https://kbhbilleder.dk/rettigheder-og-brug). Photos marked
+  _Beskyttet af ophavsret_ are for private viewing only; any other use needs permission.
+- The bookmarklet names itself in its panel, is rate limited, and only needs to run occasionally.
+- The committed test fixtures ([`public/sample.json`](public/sample.json) and
+  [`src/data/fixtures/raw-hits.json`](src/data/fixtures/raw-hits.json)) contain only metadata of public
+  domain, CC-BY or "Ingen kendte rettigheder" photos.
+- Basemap: [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://openmaptiles.org), data ©
+  [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- The code is MIT licensed (see [LICENSE](LICENSE)). The license covers the code only, not the photos or
+  metadata.
+
+## Relation to the kbhbilleder.dk wishlist
+
+The archive keeps a public list of
+[wishes for the further development of kbhbilleder.dk](https://kbhbilleder.dk/onsker-til-videreudvikling-af-kbhbilleder-dk).
+This prototype demonstrates the following (unofficially, on top of the existing data):
+
+| Wish (translated)                                                              | In kbh-explorer                                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| See a larger version by hovering the small image in a search result            | Hovering a map point shows a thumbnail preview; the large view is one key away                         |
+| "My favourites": save favourite photos                                         | Stars, "starred only" filter, and export/import of your data                                           |
+| Visualise how the collections are dated, e.g. with a slider in the filter menu | Year range slider over a live decade histogram                                                         |
+| Save a search                                                                  | All view state lives in the URL, so a bookmark or link is a saved search                               |
+| Search via the map / photos from a specific area _(already done on the site)_  | Map with every geolocated photo, "only this map area" and distance sort                                |
+| Open API / downloadable metadata dump (SQLite, GeoJSON …)                      | Not possible yet; the bookmarklet is a workaround, and the adapter layer is ready for an official dump |
+| Advanced search on specific fields                                             | Separate photographer, district and license filters combined with free text                            |
+| Better mobile view                                                             | Responsive layout with the map as a strip above the feed                                               |
+
+Not in scope yet (later steps): collections and tours, then-and-now, viewshed queries, historical map
+layers and a "mystery location" mode.
+
+## Development
+
+Requires Node ≥ 22.18. Node runs the TypeScript scripts directly.
+
+```sh
+npm install
+npm run dev        # http://localhost:5173/kbh-explorer/
+npm run check      # svelte-check / TypeScript
+npm run lint       # ESLint
+npm test           # Vitest unit tests (adapter, filters, URL state, seen logic, stores, receiver)
+npm run build      # production build to dist/ (app + dist/bookmarklet.js)
+npm run e2e        # Playwright tests against `vite preview` and public/sample.json
+```
+
+- `npm run fixture` uses a headless Chromium (`$CHROMIUM_PATH`, a locally cached Playwright headless shell,
+  or Playwright's bundled browser) to open kbhbilleder.dk. The browser passes the WAF challenge there, and
+  the script fetches a small, free-licensed-only sample:
+  - `fixtures/dev-sample.json`: about 2,000 records. It is gitignored and served only by `vite dev` via the
+    "Load dev sample" button.
+  - `public/sample.json`: 200 records.
+  - `src/data/fixtures/raw-hits.json`: a few raw API hits used by the adapter tests.
+- In dev, `/kbh-explorer/bookmarklet.js` is built on demand, so the import bookmarklet also works against
+  `npm run dev`.
+- CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, the build and the e2e tests. On pushes
+  to `main`, `.github/workflows/pages.yml` deploys `dist/` to GitHub Pages; enable Pages with source
+  "GitHub Actions" in the repository settings.
+
+### Layout
+
+```
+src/data/       adapter (only place that knows kbhbilleder.dk's format), validation, catalog store, protocol
+src/core/       pure logic: catalog index, filters/sort/histogram, spatial queries, URL state, credit, seen tracking
+src/user/       user data store (seen/stars/settings) and export/import
+src/lib/        app state (Svelte 5 runes), strings (all UI text, ready for i18n), receiver, loader bookmarklet
+src/ui/         Feed, PhotoCard, MapPane, Filters, YearRange, Lightbox, ImportPage, ReceivePage
+src/bookmarklet/ script injected on kbhbilleder.dk
+```
