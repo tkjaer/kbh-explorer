@@ -1,0 +1,5 @@
+dist
+node_modules
+public/sample.json
+src/**/fixtures/*.json
+package-lock.json

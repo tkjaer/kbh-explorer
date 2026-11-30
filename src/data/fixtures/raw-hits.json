@@ -1,0 +1,1491 @@
+[
+ {
+  "_id": "kbhmuseum-355105",
+  "_source": {
+   "id": 355105,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "CC-BY",
+   "copyright": "Københavns Museum",
+   "description": "Petitgas hattemageri i Købmagergade.",
+   "original_material": "Foto",
+   "creator": [
+    "Julie Rønnow (1934 - )"
+   ],
+   "creation_time": {
+    "year": "1992",
+    "timestamp": "1992"
+   },
+   "creation_time_estimated": false,
+   "heading": 254.79758927084967,
+   "short_title": "Hattemager",
+   "street_name": "Købmagergade",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:40Z"
+   },
+   "tags": [
+    "Hattestativ",
+    "Varepræsentation",
+    "Indgangsparti",
+    "Markise",
+    "Butiksfacade",
+    "Butiksvindue"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/595830e7-e956-40e4-a590-1705f20b5150/file/id/1490404/file_version/name/huge",
+     "width": 1418,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/595830e7-e956-40e4-a590-1705f20b5150/file/id/1490404/file_version/name/preview",
+     "width": 709,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/595830e7-e956-40e4-a590-1705f20b5150/file/id/1490404/file_version/name/api_500px",
+     "width": 355,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Julie Rønnow (1934 - )"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.67939965594232,
+   "longitude": 12.579489438375855
+  }
+ },
+ {
+  "_id": "kbhmuseum-355101",
+  "_source": {
+   "id": 355101,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "CC-BY",
+   "copyright": "Københavns Stadsarkiv",
+   "original_material": "Foto",
+   "creator": [
+    "Mogens Falk-Sørensen (1907 - 1975)",
+    "Stadsarkivets Fotografiske Atelier"
+   ],
+   "creation_time": {
+    "year": 1953,
+    "month": 4,
+    "day": 14,
+    "timestamp": "1953-04-14"
+   },
+   "creation_time_estimated": false,
+   "heading": 249.5377284765778,
+   "short_title": "Byggeri på Strandlodsvej",
+   "street_name": "Strandlodsvej",
+   "district": "Amager Øst",
+   "last_modified": {
+    "year": 2025,
+    "month": 7,
+    "day": 10,
+    "timestamp": "2025-07-10T08:41:37Z"
+   },
+   "tags": [
+    "Endegavl",
+    "Gavlmur",
+    "Gadefacade",
+    "Stige",
+    "Frigavl",
+    "Plankeværk",
+    "Byggeplads",
+    "Etageejendom"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/aea9e458-51ac-40ff-ad4f-ea45a698ae5f/file/id/1490422/file_version/name/huge",
+     "width": 1980,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/aea9e458-51ac-40ff-ad4f-ea45a698ae5f/file/id/1490422/file_version/name/preview",
+     "width": 990,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/aea9e458-51ac-40ff-ad4f-ea45a698ae5f/file/id/1490422/file_version/name/api_500px",
+     "width": 495,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Mogens Falk-Sørensen (1907 - 1975)"
+    ],
+    "Skaber": [
+     "Stadsarkivets Fotografiske Atelier"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.66382337875086,
+   "longitude": 12.622926788885497
+  }
+ },
+ {
+  "_id": "kbhmuseum-352594",
+  "_source": {
+   "id": 352594,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "CC-BY",
+   "copyright": "Københavns Stadsarkiv",
+   "description": "Vandskade i Bøhmensgade",
+   "original_material": "Foto",
+   "creator": [
+    "Mogens Falk-Sørensen (1907 - 1975)",
+    "Stadsarkivets Fotografiske Atelier"
+   ],
+   "creation_time": {
+    "year": 1953,
+    "month": 2,
+    "day": 18,
+    "timestamp": "1953-02-18"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Vandskade",
+   "street_name": "",
+   "last_modified": {
+    "year": 2025,
+    "month": 7,
+    "day": 10,
+    "timestamp": "2025-07-10T08:43:59Z"
+   },
+   "tags": [
+    "Close-up",
+    "Utæthed",
+    "Nærbillede",
+    "Rørføring"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c40964fa-fa10-4e5c-82c6-5b03d68e155a/file/id/1477741/file_version/name/huge",
+     "width": 1990,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c40964fa-fa10-4e5c-82c6-5b03d68e155a/file/id/1477741/file_version/name/preview",
+     "width": 995,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c40964fa-fa10-4e5c-82c6-5b03d68e155a/file/id/1477741/file_version/name/api_500px",
+     "width": 497,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Mogens Falk-Sørensen (1907 - 1975)"
+    ],
+    "Skaber": [
+     "Stadsarkivets Fotografiske Atelier"
+    ]
+   }
+  }
+ },
+ {
+  "_id": "kbharkiv-436782",
+  "_source": {
+   "id": 436782,
+   "pool_name": "Københavns Stadsarkiv",
+   "pool": "kbharkiv",
+   "file_format": "tif",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Københavns kommuneskolers svømmeropvisninger på badeanstalten ved Vestre Gasværkshavn og Helgoland ved Strandvejen.",
+   "original_material": "Foto",
+   "creator": [
+    "Johan Gottlieb Julius Aagaard (1847 - 1926)"
+   ],
+   "creation_time": {
+    "year": "1912",
+    "month": "08",
+    "timestamp": "1912-08"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Svømmeopvisning",
+   "street_name": "",
+   "last_modified": {
+    "year": 2026,
+    "month": 10,
+    "day": 23,
+    "timestamp": "2026-10-23T10:23:05Z"
+   },
+   "tags": [
+    "Udspring",
+    "Publikum",
+    "Idrætsudøver",
+    "actionfoto"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/773e8bf1-edba-4956-916d-a9bdbea1d010/file/id/5006814/file_version/name/huge",
+     "width": 1522,
+     "height": 939
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/773e8bf1-edba-4956-916d-a9bdbea1d010/file/id/5006814/file_version/name/preview",
+     "width": 1000,
+     "height": 617
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/773e8bf1-edba-4956-916d-a9bdbea1d010/file/id/5006814/file_version/name/api_500px",
+     "width": 500,
+     "height": 308
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Johan Gottlieb Julius Aagaard (1847 - 1926)"
+    ]
+   }
+  }
+ },
+ {
+  "_id": "kbhmuseum-355041",
+  "_source": {
+   "id": 355041,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Hestetrukket bus i Købmagergade ved Amagertorv.",
+   "original_material": "Foto",
+   "creator": [
+    "Paul Fischer (1860 - 1934)"
+   ],
+   "creation_time_from": {
+    "year": "1902",
+    "timestamp": "1902"
+   },
+   "creation_time_to": {
+    "year": "1917",
+    "timestamp": "1917"
+   },
+   "creation_time_estimated": true,
+   "heading": 194.85258908829587,
+   "short_title": "Købmagergade",
+   "street_name": "Købmagergade",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:21Z"
+   },
+   "tags": [
+    "Statue",
+    "Fortov",
+    "Højbro plads",
+    "Fodgænger",
+    "Kunstværk",
+    "Landmandsbanken",
+    "Holmens Kirke",
+    "Rytterstatue",
+    "Vejtræ",
+    "Monument",
+    "Mindesmærke",
+    "Gadefacade",
+    "Stige",
+    "Frontontrekant",
+    "Christiansborg",
+    "Hesteomnibus",
+    "Gadetræ",
+    "Etageejendom",
+    "Hjørneejendom",
+    "Bankfilial",
+    "Linje 12"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2dfb11d8-881b-4b68-b7bd-62476674c18f/file/id/1490092/file_version/name/huge",
+     "width": 2000,
+     "height": 1440
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2dfb11d8-881b-4b68-b7bd-62476674c18f/file/id/1490092/file_version/name/preview",
+     "width": 1000,
+     "height": 720
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2dfb11d8-881b-4b68-b7bd-62476674c18f/file/id/1490092/file_version/name/api_500px",
+     "width": 500,
+     "height": 360
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Paul Fischer (1860 - 1934)"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.679226245995835,
+   "longitude": 12.579654663367942
+  }
+ },
+ {
+  "_id": "kbhmuseum-354961",
+  "_source": {
+   "id": 354961,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "Ingen kendte rettigheder",
+   "description": "Købmagergade med Rundetårn. Vajsenhuset nedrives.",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time_from": {
+    "year": "1889",
+    "timestamp": "1889"
+   },
+   "creation_time_to": {
+    "year": "1890",
+    "timestamp": "1890"
+   },
+   "creation_time_estimated": false,
+   "heading": 294.10223450077115,
+   "short_title": "Købmagergade",
+   "street_name": "Købmagergade",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:07:58Z"
+   },
+   "tags": [
+    "Gavlglug",
+    "Fronton",
+    "Stillads",
+    "Butiksskilt",
+    "Byggeplads",
+    "Vognkusk",
+    "Vartegn",
+    "Væghængt gadelampe",
+    "Vægmonteret gadelampe",
+    "Forspand",
+    "Lygtearm",
+    "Murkam",
+    "Brandkam",
+    "Fordakning",
+    "Butiksfacade",
+    "Hestevogn",
+    "Husrække",
+    "Gadefacade",
+    "Brolægning",
+    "Hestepærebestrøet",
+    "Kvistvindue"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/5cd0541d-5264-4bdd-a5a7-b6e8c2ada3c9/file/id/1489721/file_version/name/huge",
+     "width": 1665,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/5cd0541d-5264-4bdd-a5a7-b6e8c2ada3c9/file/id/1489721/file_version/name/preview",
+     "width": 832,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/5cd0541d-5264-4bdd-a5a7-b6e8c2ada3c9/file/id/1489721/file_version/name/api_500px",
+     "width": 416,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.680448163629904,
+   "longitude": 12.578615038236999
+  }
+ },
+ {
+  "_id": "kbhmuseum-355108",
+  "_source": {
+   "id": 355108,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "Ingen kendte rettigheder",
+   "description": "Parti med dobbeltdør og paneler",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time_estimated": false,
+   "short_title": "Kvæsthusgade 5 interiør",
+   "street_name": "Kvæsthusgade",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:40Z"
+   },
+   "tags": [
+    "Søjledekoration",
+    "Vægpanel",
+    "Fløjdør",
+    "Pilastre",
+    "Dørgreb"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2a933612-cc36-4f48-a3c6-03dfc81601a2/file/id/1490425/file_version/name/huge",
+     "width": 2000,
+     "height": 1492
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2a933612-cc36-4f48-a3c6-03dfc81601a2/file/id/1490425/file_version/name/preview",
+     "width": 1000,
+     "height": 746
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2a933612-cc36-4f48-a3c6-03dfc81601a2/file/id/1490425/file_version/name/api_500px",
+     "width": 500,
+     "height": 373
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.6798691,
+   "longitude": 12.593504
+  }
+ },
+ {
+  "_id": "kbhmuseum-355095",
+  "_source": {
+   "id": 355095,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "Ingen kendte rettigheder",
+   "description": "Parti med dobbeltdør",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time_estimated": false,
+   "short_title": "Kvæsthusgade 5 interiør",
+   "street_name": "Kvæsthusgade",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:37Z"
+   },
+   "tags": [
+    "Marmorsøjle",
+    "Fyldningsdør",
+    "Fløjdør",
+    "Pilastre",
+    "Dørgreb"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/e340f935-63c0-4987-a29b-f88c28e2b434/file/id/1490366/file_version/name/huge",
+     "width": 1491,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/e340f935-63c0-4987-a29b-f88c28e2b434/file/id/1490366/file_version/name/preview",
+     "width": 746,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/e340f935-63c0-4987-a29b-f88c28e2b434/file/id/1490366/file_version/name/api_500px",
+     "width": 373,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.6798691,
+   "longitude": 12.593504
+  }
+ },
+ {
+  "_id": "kbhmuseum-355057",
+  "_source": {
+   "id": 355057,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Udsigt til Toldboden og Orlogsværftet.",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time": {
+    "year": "1860",
+    "timestamp": "1860"
+   },
+   "creation_time_estimated": true,
+   "heading": 104.09992025920815,
+   "short_title": "Nyholm",
+   "street_name": "Nyholm",
+   "district": "Christianshavn",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:25Z"
+   },
+   "tags": [
+    "Skibsværft",
+    "Kongekrone",
+    "Tårn",
+    "Kranbom",
+    "Fortøjningspæl",
+    "Anløbsbro",
+    "Hovedvagt",
+    "Rækværk",
+    "Mastekran",
+    "Bombroen",
+    "Bomløbet"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/dbda2266-ce11-4586-a1fa-563bf1dc4846/file/id/1490211/file_version/name/huge",
+     "width": 2000,
+     "height": 1210
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/dbda2266-ce11-4586-a1fa-563bf1dc4846/file/id/1490211/file_version/name/preview",
+     "width": 1000,
+     "height": 605
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/dbda2266-ce11-4586-a1fa-563bf1dc4846/file/id/1490211/file_version/name/api_500px",
+     "width": 500,
+     "height": 302
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.689095484976406,
+   "longitude": 12.598614696944423
+  }
+ },
+ {
+  "_id": "kbhmuseum-355107",
+  "_source": {
+   "id": 355107,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "CC-BY",
+   "copyright": "Københavns Stadsarkiv",
+   "original_material": "Foto",
+   "creator": [
+    "Mogens Falk-Sørensen (1907 - 1975)",
+    "Stadsarkivets Fotografiske Atelier"
+   ],
+   "creation_time": {
+    "year": 1959,
+    "month": 2,
+    "day": 24,
+    "timestamp": "1959-02-24"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Model i Bymuseet af København",
+   "street_name": "Stormgade",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2025,
+    "month": 7,
+    "day": 10,
+    "timestamp": "2025-07-10T08:34:59Z"
+   },
+   "tags": [
+    "Billedramme",
+    "Vinduesparti",
+    "Præsentationsmodel",
+    "Interiør",
+    "Tårn",
+    "Lysindfald",
+    "Rustning"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/34f8bf34-058b-4d20-8f08-3c84ddbec591/file/id/1490438/file_version/name/huge",
+     "width": 2000,
+     "height": 1985
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/34f8bf34-058b-4d20-8f08-3c84ddbec591/file/id/1490438/file_version/name/preview",
+     "width": 1000,
+     "height": 993
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/34f8bf34-058b-4d20-8f08-3c84ddbec591/file/id/1490438/file_version/name/api_500px",
+     "width": 500,
+     "height": 496
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Mogens Falk-Sørensen (1907 - 1975)"
+    ],
+    "Skaber": [
+     "Stadsarkivets Fotografiske Atelier"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.67217840630494,
+   "longitude": 12.55342814264932
+  }
+ },
+ {
+  "_id": "kbhmuseum-353209",
+  "_source": {
+   "id": 353209,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "CC-BY",
+   "copyright": "Københavns Stadsarkiv",
+   "description": "Muligvis Frederiksholm Haveforening i Kongens Enghave (Sydhavnen)",
+   "original_material": "Foto",
+   "creator": [
+    "Mogens Falk-Sørensen (1907 - 1975)",
+    "Stadsarkivets Fotografiske Atelier"
+   ],
+   "creation_time": {
+    "year": "1949",
+    "month": "10",
+    "timestamp": "1949-10"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Kolonihavehuse",
+   "street_name": "Christiansholm",
+   "district": "Christianshavn",
+   "last_modified": {
+    "year": 2025,
+    "month": 7,
+    "day": 10,
+    "timestamp": "2025-07-10T08:53:18Z"
+   },
+   "tags": [
+    "Brøstfældigt",
+    "Hegnslåge",
+    "Tørresnor",
+    "Vasketøj",
+    "Indhegning",
+    "Havelåge",
+    "Haveforening"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/093bdb6f-d3b6-4790-ac97-db3439df5e79/file/id/1480631/file_version/name/huge",
+     "width": 2000,
+     "height": 1435
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/093bdb6f-d3b6-4790-ac97-db3439df5e79/file/id/1480631/file_version/name/preview",
+     "width": 1000,
+     "height": 718
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/093bdb6f-d3b6-4790-ac97-db3439df5e79/file/id/1480631/file_version/name/api_500px",
+     "width": 500,
+     "height": 359
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Mogens Falk-Sørensen (1907 - 1975)"
+    ],
+    "Skaber": [
+     "Stadsarkivets Fotografiske Atelier"
+    ]
+   },
+   "location_is_approximate": true,
+   "latitude": 55.64378,
+   "longitude": 12.53015
+  }
+ },
+ {
+  "_id": "kbharkiv-422670",
+  "_source": {
+   "id": 422670,
+   "pool_name": "Københavns Stadsarkiv",
+   "pool": "kbharkiv",
+   "file_format": "tif",
+   "license": "Ingen kendte rettigheder",
+   "description": "Portrætfoto af inspektør Rudbeck (1895-1914).",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time_from": {
+    "year": "1895",
+    "timestamp": "1895"
+   },
+   "creation_time_to": {
+    "year": "1914",
+    "timestamp": "1914"
+   },
+   "creation_time_estimated": true,
+   "short_title": "Matthæusgades Skole",
+   "street_name": "Matthæusgade",
+   "last_modified": {
+    "year": 2026,
+    "month": 8,
+    "day": 17,
+    "timestamp": "2026-08-17T13:57:01Z"
+   },
+   "tags": [
+    "Herreportræt",
+    "Jakkesæt",
+    "Kunstnersløjfe",
+    "Moustache",
+    "Opstillet",
+    "Posering"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c7bcc186-66c9-4ce9-9e16-213bebe35f73/file/id/3281250/file_version/name/huge",
+     "width": 1237,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c7bcc186-66c9-4ce9-9e16-213bebe35f73/file/id/3281250/file_version/name/preview",
+     "width": 619,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c7bcc186-66c9-4ce9-9e16-213bebe35f73/file/id/3281250/file_version/name/api_500px",
+     "width": 309,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": true,
+   "latitude": 55.6697973,
+   "longitude": 12.5491461
+  }
+ },
+ {
+  "_id": "kbhmuseum-355074",
+  "_source": {
+   "id": 355074,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Udenrigsministeriet: Eiau i sit kontor; 1915; Elfelt div.",
+   "original_material": "Foto",
+   "creator": [
+    "Peter Elfelt (1866 - 1931)"
+   ],
+   "creation_time": {
+    "year": "1915",
+    "timestamp": "1915"
+   },
+   "creation_time_estimated": false,
+   "heading": 0,
+   "short_title": "Kongens Nytorv 5",
+   "street_name": "Kongens Nytorv",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:30Z"
+   },
+   "tags": [
+    "Bordlampe",
+    "Mand",
+    "Maleri",
+    "Skrivebord",
+    "Ministerkontor",
+    "Telefon",
+    "Minister",
+    "Loftlampe",
+    "Harsdorffs palæ"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/66ca26c9-cc30-471d-a560-38640b10227c/file/id/1490284/file_version/name/huge",
+     "width": 2000,
+     "height": 1508
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/66ca26c9-cc30-471d-a560-38640b10227c/file/id/1490284/file_version/name/preview",
+     "width": 1000,
+     "height": 754
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/66ca26c9-cc30-471d-a560-38640b10227c/file/id/1490284/file_version/name/api_500px",
+     "width": 500,
+     "height": 377
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Peter Elfelt (1866 - 1931)"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.67982869102164,
+   "longitude": 12.586743235588074
+  }
+ },
+ {
+  "_id": "kbhmuseum-355064",
+  "_source": {
+   "id": 355064,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Udenrigsministeriet 1915; -Departementchef Zahe i sit kontor- Elfelt Fot.",
+   "original_material": "Foto",
+   "creator": [
+    "Peter Elfelt (1866 - 1931)"
+   ],
+   "creation_time": {
+    "year": "1915",
+    "timestamp": "1915"
+   },
+   "creation_time_estimated": false,
+   "heading": 0,
+   "short_title": "Kongens Nytorv 5",
+   "street_name": "Kongens Nytorv",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:27Z"
+   },
+   "tags": [
+    "Møblement",
+    "Billedramme",
+    "Stukkatur",
+    "Skriveunderlag",
+    "Fyldningsdør",
+    "Embedsmand",
+    "Bordtelefon",
+    "Bogreol",
+    "Bordlampe",
+    "Lysestage",
+    "Gardiner",
+    "Maleri",
+    "Gulvtæppe",
+    "Skrivebord",
+    "Lysekrone",
+    "Harsdorffs palæ"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/95d30bd4-de00-4f8e-a572-06e64302f5dd/file/id/1490232/file_version/name/huge",
+     "width": 2000,
+     "height": 1494
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/95d30bd4-de00-4f8e-a572-06e64302f5dd/file/id/1490232/file_version/name/preview",
+     "width": 1000,
+     "height": 747
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/95d30bd4-de00-4f8e-a572-06e64302f5dd/file/id/1490232/file_version/name/api_500px",
+     "width": 500,
+     "height": 374
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Peter Elfelt (1866 - 1931)"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.6798347401197,
+   "longitude": 12.586764693260193
+  }
+ },
+ {
+  "_id": "kbhmuseum-355100",
+  "_source": {
+   "id": 355100,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tiff",
+   "license": "Ingen kendte rettigheder",
+   "description": "Ved Jagtvej",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time": {
+    "year": "1921",
+    "timestamp": "1921"
+   },
+   "creation_time_estimated": false,
+   "heading": 318.391339419585,
+   "short_title": "Tagensvej",
+   "street_name": "Tagensvej",
+   "district": "Nørrebro",
+   "last_modified": {
+    "year": 2026,
+    "month": 6,
+    "day": 4,
+    "timestamp": "2026-06-04T19:08:38Z"
+   },
+   "tags": [
+    "Sporvognsskinne",
+    "Hjørnetårn",
+    "Skorstenskrone",
+    "Gadelampe",
+    "Clausen-lampe",
+    "Butiksfacade",
+    "Lygtepæl",
+    "Tårn",
+    "Butiksskilt",
+    "Luftledning",
+    "Gadefacade",
+    "Brolægning",
+    "Karnap",
+    "Køreledning",
+    "Kantstensparkeret cykel",
+    "Café Tagensborg"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2e433f4b-ed8a-4d85-9d63-4b493a707ab7/file/id/1490396/file_version/name/huge",
+     "width": 2000,
+     "height": 1480
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2e433f4b-ed8a-4d85-9d63-4b493a707ab7/file/id/1490396/file_version/name/preview",
+     "width": 1000,
+     "height": 740
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2e433f4b-ed8a-4d85-9d63-4b493a707ab7/file/id/1490396/file_version/name/api_500px",
+     "width": 500,
+     "height": 370
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.69922374024162,
+   "longitude": 12.554617310095217
+  }
+ },
+ {
+  "_id": "frbarkiv-424411",
+  "_source": {
+   "id": 424411,
+   "pool_name": "Frederiksberg Stadsarkiv",
+   "pool": "frbarkiv",
+   "file_format": "jpg",
+   "license": "CC-BY",
+   "copyright": "Frederiksberg Stadsarkiv",
+   "description": "Ludvigsminde set fra gaden",
+   "original_material": "Foto",
+   "creator": [
+    "Erik Nicolaisen Høy (1954 - )"
+   ],
+   "creation_time": {
+    "year": 2020,
+    "month": 1,
+    "day": 14,
+    "timestamp": "2020-01-14"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Ludvigsminde",
+   "street_name": "Allégade",
+   "last_modified": {
+    "year": 2026,
+    "month": 5,
+    "day": 12,
+    "timestamp": "2026-05-12T11:33:00Z"
+   },
+   "tags": [
+    "Gadefacade",
+    "Portbue",
+    "Portåbning",
+    "Portgennemgang",
+    "Vejtræ",
+    "Stakit",
+    "Indhegning",
+    "Gavlvindue",
+    "Kvist",
+    "Portlåge",
+    "Brolægning",
+    "Mansardtag",
+    "Farvefoto"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f63a6476-ac2c-4d4e-be48-20cdc111fa79/file/id/3298462/file_version/name/huge",
+     "width": 2000,
+     "height": 1333
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f63a6476-ac2c-4d4e-be48-20cdc111fa79/file/id/3298462/file_version/name/preview",
+     "width": 1000,
+     "height": 667
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f63a6476-ac2c-4d4e-be48-20cdc111fa79/file/id/3298462/file_version/name/api_500px",
+     "width": 500,
+     "height": 333
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Erik Nicolaisen Høy (1954 - )"
+    ]
+   },
+   "location_is_approximate": true,
+   "latitude": 55.6769747,
+   "longitude": 12.5340239
+  }
+ },
+ {
+  "_id": "frbarkiv-424410",
+  "_source": {
+   "id": 424410,
+   "pool_name": "Frederiksberg Stadsarkiv",
+   "pool": "frbarkiv",
+   "file_format": "jpg",
+   "license": "CC-BY",
+   "copyright": "Frederiksberg Stadsarkiv",
+   "description": "Ludvigsminde set fra Allégade",
+   "original_material": "Foto",
+   "creator": [
+    "Erik Nicolaisen Høy (1954 - )"
+   ],
+   "creation_time": {
+    "year": 2020,
+    "month": 1,
+    "day": 14,
+    "timestamp": "2020-01-14"
+   },
+   "creation_time_estimated": false,
+   "heading": 79.55216580050535,
+   "short_title": "Ludvigsminde",
+   "street_name": "Allégade",
+   "last_modified": {
+    "year": 2026,
+    "month": 5,
+    "day": 12,
+    "timestamp": "2026-05-12T11:33:00Z"
+   },
+   "tags": [
+    "Gadefacade",
+    "Portbue",
+    "Portåbning",
+    "Indhegning",
+    "Stakit",
+    "Brolægning",
+    "Mansardtag",
+    "Kvist",
+    "Gavlglug",
+    "Gavlvindue",
+    "Portlåge",
+    "Farvefoto"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b7206453-d1df-4fb9-8b52-6331d3a19557/file/id/3298456/file_version/name/huge",
+     "width": 2000,
+     "height": 1333
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b7206453-d1df-4fb9-8b52-6331d3a19557/file/id/3298456/file_version/name/preview",
+     "width": 1000,
+     "height": 667
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b7206453-d1df-4fb9-8b52-6331d3a19557/file/id/3298456/file_version/name/api_500px",
+     "width": 500,
+     "height": 333
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Erik Nicolaisen Høy (1954 - )"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.677026667565,
+   "longitude": 12.533029514500775
+  }
+ },
+ {
+  "_id": "kbhmuseum-353669",
+  "_source": {
+   "id": 353669,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Taget før 1873, hvor hovedvagten blev revet ned. Hovedvagten fungerede som arrest for borgervæbning og civile. En central del af byens forsvar og opretholdelse af orden. 3 natlige patruljer udsendtes langs byens volde. Sprøjtehus bag bygning for en af byens brandsprøjter. Daglig vagtparade kl. 11 fra Gothersgade med musikkorps. Vagtafløsning og halv times musiceren ved vagten. (Kilde: J. Davidsen: Fra Det Gamle Kongens Kjøbenhavn, 1883)",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time_from": {
+    "year": "1840",
+    "timestamp": "1840"
+   },
+   "creation_time_to": {
+    "year": "1873",
+    "timestamp": "1873"
+   },
+   "creation_time_estimated": false,
+   "heading": 273.92294256509405,
+   "short_title": "Kongens Nytorv",
+   "street_name": "Kongens Nytorv",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2025,
+    "month": 7,
+    "day": 8,
+    "timestamp": "2025-07-08T12:38:57Z"
+   },
+   "tags": [
+    "Gadelygte",
+    "Gadelampe",
+    "Clausen-lampe",
+    "Lygtepæl",
+    "Skilderhus",
+    "Hotel d´angleterre",
+    "Vejtræ",
+    "Brolagt gade",
+    "Markise",
+    "Gadefacade",
+    "Brolægning",
+    "Gavlur",
+    "Krinsen",
+    "Tandsnitsgesims",
+    "Gitter",
+    "Markiser",
+    "Kvist",
+    "Brostensbelægning",
+    "Hovedvagten",
+    "Karnapvindue"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2001da78-7928-48c7-95ba-3f17f47f1c91/file/id/1483289/file_version/name/huge",
+     "width": 1972,
+     "height": 2000
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2001da78-7928-48c7-95ba-3f17f47f1c91/file/id/1483289/file_version/name/preview",
+     "width": 986,
+     "height": 1000
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2001da78-7928-48c7-95ba-3f17f47f1c91/file/id/1483289/file_version/name/api_500px",
+     "width": 493,
+     "height": 500
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.68082677954215,
+   "longitude": 12.586907387303654
+  }
+ },
+ {
+  "_id": "frbarkiv-393473",
+  "_source": {
+   "id": 393473,
+   "pool_name": "Frederiksberg Stadsarkiv",
+   "pool": "frbarkiv",
+   "file_format": "jpg",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Ved Store Svanemosegård var der allerede i 1790'erne blevet indrettet et garveri. De viste bygninger stammer fra en væsentlig om- og tilbygning i 1872, ved hvilken lejlighed Dohlmann fik to dampmaskiner. Garveriet blev nedrevet omkring 1884 og gav plads til Jakob Dannefærds Vej. Dohlmanns garveri, der var nærmeste nabo til Ladegården, må ikke forveksles med Klenows hvidgarveri, der også lå ved Åboulevard, men tættere på Bülowsvej",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time": {
+    "year": "1875",
+    "timestamp": "1875"
+   },
+   "creation_time_estimated": true,
+   "heading": 10.987097859603296,
+   "short_title": "Peter Dohlmanns garveri bag Store Svanemosegård, set fra syd. Hovedbygningen anes bag garveriet",
+   "street_name": "Åboulevard",
+   "place": "Frederiksberg",
+   "last_modified": {
+    "year": 2025,
+    "month": 11,
+    "day": 11,
+    "timestamp": "2025-11-11T11:51:29Z"
+   },
+   "tags": [
+    "Gruppebillede",
+    "Gavlmur",
+    "Endegavl",
+    "Gavlvindue",
+    "Hestevogn",
+    "Trappeparti",
+    "Gelænder",
+    "Hundelufter",
+    "Bindingsværk",
+    "Kæmpeskorsten",
+    "Gårdtræ",
+    "Arbejdsliv",
+    "Arbejdsmand",
+    "Arbejdsvogn"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/508a12ea-16c3-4b80-843d-0e08596a06bf/file/id/2397768/file_version/name/huge",
+     "width": 2000,
+     "height": 1481
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/508a12ea-16c3-4b80-843d-0e08596a06bf/file/id/2397768/file_version/name/preview",
+     "width": 1000,
+     "height": 740
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/508a12ea-16c3-4b80-843d-0e08596a06bf/file/id/2397768/file_version/name/api_500px",
+     "width": 500,
+     "height": 370
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.68325917963565,
+   "longitude": 12.554714856174996
+  }
+ },
+ {
+  "_id": "kbhmuseum-354847",
+  "_source": {
+   "id": 354847,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time": {
+    "year": "1870",
+    "timestamp": "1870"
+   },
+   "creation_time_estimated": true,
+   "heading": 298.5232301820599,
+   "short_title": "Kongens Nytorv",
+   "street_name": "Kongens Nytorv",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2025,
+    "month": 7,
+    "day": 8,
+    "timestamp": "2025-07-08T12:38:57Z"
+   },
+   "tags": [
+    "Statue",
+    "Karnapvindue",
+    "Grønt anlæg",
+    "Ornamentik",
+    "Portåbning",
+    "Portgennemgang",
+    "Monument",
+    "Beplantning",
+    "Torv",
+    "Mindesmærke",
+    "Gavlur",
+    "Krinsen",
+    "Frontontrekant",
+    "Rytterstatuen",
+    "Portbue",
+    "Porthammer",
+    "Udsmykket overligger",
+    "Etablissement",
+    "Gadelampe",
+    "Lygtepæl",
+    "Hovedvagten",
+    "Skilderhus",
+    "Hotel d'angleterre",
+    "Port",
+    "Vejtræ",
+    "Feltkanoner",
+    "Markise",
+    "Gadefacade",
+    "Brolægning"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/380a1f5e-2c8b-4f95-bbff-95d22896d935/file/id/1489147/file_version/name/huge",
+     "width": 2000,
+     "height": 1612
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/380a1f5e-2c8b-4f95-bbff-95d22896d935/file/id/1489147/file_version/name/preview",
+     "width": 1000,
+     "height": 806
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/380a1f5e-2c8b-4f95-bbff-95d22896d935/file/id/1489147/file_version/name/api_500px",
+     "width": 500,
+     "height": 403
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.680137193829324,
+   "longitude": 12.58695030133822
+  }
+ },
+ {
+  "_id": "kbhmuseum-354775",
+  "_source": {
+   "id": 354775,
+   "pool_name": "Københavns Museum",
+   "pool": "kbhmuseum",
+   "file_format": "tif",
+   "license": "Ingen kendte rettigheder",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time_from": {
+    "year": "1900",
+    "timestamp": "1900"
+   },
+   "creation_time_to": {
+    "year": "1900",
+    "timestamp": "1900"
+   },
+   "creation_time_estimated": false,
+   "heading": 42.0970183754946,
+   "short_title": "Parti fra Kongens Nytorv",
+   "street_name": "Kongens Nytorv",
+   "district": "Indre By",
+   "last_modified": {
+    "year": 2025,
+    "month": 12,
+    "day": 12,
+    "timestamp": "2025-12-12T12:01:34Z"
+   },
+   "tags": [
+    "Sporvognsskinne",
+    "Frontispice",
+    "Dobbeltdækkersporvogn",
+    "Balustre",
+    "Mansardtag",
+    "Ornamentik",
+    "Vognkusk",
+    "Krinsen",
+    "Frontontrekant",
+    "Hestesporvogn",
+    "Reliefudsmykning",
+    "Forspand",
+    "Frise",
+    "Trækvogn",
+    "Gadelampe",
+    "Fodgænger",
+    "Tårn",
+    "Hestevogn",
+    "Fugleperspektiv",
+    "Vejtræ",
+    "Mand med trækvogn",
+    "Markise",
+    "Gadefacade",
+    "Brolægning",
+    "Gavlvindue",
+    "Flagstang",
+    "Dannebrogsflag",
+    "Hestepærebestrøet",
+    "Kvistvindue",
+    "Tospand",
+    "Sporvognsskinner",
+    "Endestation",
+    "Brolagt plads",
+    "Splitflag"
+   ],
+   "frontside_images": {
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f32ec536-bc4a-4275-aba1-83302f8b82cb/file/id/1488845/file_version/name/huge",
+     "width": 2000,
+     "height": 1384
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f32ec536-bc4a-4275-aba1-83302f8b82cb/file/id/1488845/file_version/name/preview",
+     "width": 1000,
+     "height": 692
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f32ec536-bc4a-4275-aba1-83302f8b82cb/file/id/1488845/file_version/name/api_500px",
+     "width": 500,
+     "height": 346
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.68007670322834,
+   "longitude": 12.58552161118132
+  }
+ }
+]
