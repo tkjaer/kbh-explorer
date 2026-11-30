@@ -72,22 +72,29 @@ test('starred-only and free-license filters', async ({ page }) => {
 
 test('hovering a map point shows a preview; clicking selects it', async ({ page }) => {
   await loadSample(page);
-  const pt = await page.evaluate(() => {
-    type M = {
-      queryRenderedFeatures(o: unknown): { id: number; geometry: { coordinates: [number, number] } }[];
-      project(c: [number, number]): { x: number; y: number };
-      getContainer(): HTMLElement;
-    };
-    const m = (window as unknown as { __kbhxMap: M }).__kbhxMap;
-    const fs = m.queryRenderedFeatures({ layers: ['photos'] });
-    const r = m.getContainer().getBoundingClientRect();
-    const f = fs.find((f) => {
-      const p = m.project(f.geometry.coordinates);
-      return p.x > 60 && p.y > 60 && p.x < r.width - 60 && p.y < r.height - 60;
-    })!;
-    const p = m.project(f.geometry.coordinates);
-    return { x: r.left + p.x, y: r.top + p.y };
-  });
+  // Wait until the map has settled (it pans to the current photo) and a point is rendered well inside it.
+  const handle = await page.waitForFunction(
+    () => {
+      type M = {
+        queryRenderedFeatures(o: unknown): { id: number; geometry: { coordinates: [number, number] } }[];
+        project(c: [number, number]): { x: number; y: number };
+        getContainer(): HTMLElement;
+        isMoving(): boolean;
+      };
+      const m = (window as unknown as { __kbhxMap: M }).__kbhxMap;
+      if (m.isMoving()) return null;
+      const r = m.getContainer().getBoundingClientRect();
+      for (const f of m.queryRenderedFeatures({ layers: ['photos'] })) {
+        const p = m.project(f.geometry.coordinates);
+        if (p.x > 60 && p.y > 60 && p.x < r.width - 60 && p.y < r.height - 60)
+          return { x: r.left + p.x, y: r.top + p.y };
+      }
+      return null;
+    },
+    null,
+    { timeout: 15_000 },
+  );
+  const pt = (await handle.jsonValue())!;
   await page.mouse.move(pt.x, pt.y);
   const tip = page.getByTestId('map-tooltip');
   await expect(tip).toBeVisible();
