@@ -1,5 +1,12 @@
 <script lang="ts">
-  import { Map as MLMap, NavigationControl, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
+  import {
+    Map as MLMap,
+    NavigationControl,
+    setWorkerUrl,
+    type GeoJSONSource,
+    type StyleSpecification,
+  } from 'maplibre-gl';
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
   import type { Feature } from 'geojson';
   import { onMount, untrack } from 'svelte';
   import { formatDate } from '../core/credit.ts';
@@ -8,6 +15,9 @@
   import type { PhotoRecord } from '../data/types.ts';
   import { app } from '../lib/app.svelte.ts';
   import { t } from '../lib/strings.ts';
+
+  // MapLibre locates its worker relative to its own module URL, which breaks once bundled.
+  setWorkerUrl(workerUrl);
 
   const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
   const FALLBACK_STYLE: StyleSpecification = {
@@ -144,7 +154,7 @@
 
   let hoverFeature = -1;
   function setHoverState(m: MLMap, idx: number) {
-    if (hoverFeature === idx) return;
+    if (hoverFeature === idx || !m.getSource('photos')) return;
     if (hoverFeature >= 0) m.setFeatureState({ source: 'photos', id: hoverFeature }, { hover: false });
     hoverFeature = idx;
     if (idx >= 0) m.setFeatureState({ source: 'photos', id: idx }, { hover: true });
@@ -172,10 +182,16 @@
         },
       });
       map = m;
+      // Exposed for e2e tests and debugging.
+      (window as unknown as { __kbhxMap?: MLMap }).__kbhxMap = m;
       m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
       m.touchZoomRotate.disableRotation();
       m.on('load', () => {
         addLayers(m);
+        if (container.clientWidth < 500) {
+          // Keep the (still reachable) attribution collapsed on small screens.
+          container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+        }
         app.mapBounds = bbox(m);
         if (!app.mapView) app.mapView = DEFAULT_VIEW;
         loaded = true;
@@ -207,6 +223,7 @@
         if (f && typeof f.id === 'number') app.select(f.id, true);
       });
       offUser = app.onUserChange((indices) => {
+        if (!m.getSource('photos')) return;
         if (!indices.length) return scheduleData();
         for (const i of indices) {
           m.setFeatureState({ source: 'photos', id: i }, { s: app.seenFlags[i] === 1, st: app.starFlags[i] === 1 });

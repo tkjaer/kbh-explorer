@@ -164,7 +164,7 @@
       {/if}
       <span class="spacer"></span>
       <a href="#/import" class:active={app.route === 'import'}>{t.navImport}</a>
-      <a href="https://github.com/tkjaer/kbh-explorer" target="_blank" rel="noopener">{t.about}</a>
+      <a class="about" href="https://github.com/tkjaer/kbh-explorer" target="_blank" rel="noopener">{t.about}</a>
     </header>
 
     {#if !app.ready}
@@ -354,8 +354,13 @@
       border-bottom: 1px solid var(--border);
     }
     .progress,
-    .bar {
+    .bar,
+    .about {
       display: none;
+    }
+    header {
+      gap: 10px;
+      padding: 0 10px;
     }
   }
 </style>

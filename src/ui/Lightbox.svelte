@@ -19,7 +19,7 @@
   }
 </script>
 
-{#if rec}
+{#if rec && app.lightbox}
   <div class="lb" role="dialog" aria-modal="true" aria-label={rec.title} data-testid="lightbox">
     <button class="backdrop" aria-label={t.close} onclick={() => (app.lightbox = false)}></button>
     <div class="stage">
@@ -257,6 +257,9 @@
   }
   .small {
     font-size: 12px;
+    background: #2a2c31;
+    color: #ddd;
+    border-color: #444;
   }
   .help {
     font-size: 11px;

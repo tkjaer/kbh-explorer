@@ -6,7 +6,7 @@
  *   CHROMIUM_PATH=/path/to/chrome npm run fixture
  *
  * Outputs:
- *   public/dev-sample.json          ~2000 normalized records (gitignored; auto-offered by `vite dev`)
+ *   fixtures/dev-sample.json        ~2000 normalized records (gitignored; served only by `vite dev`)
  *   public/sample.json              ~200 normalized records (committed; "Try sample data" + e2e)
  *   src/data/fixtures/raw-hits.json ~25 raw ES hits (committed; adapter tests)
  *
@@ -14,7 +14,14 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { buildMeta, normalizeHit, SEARCH_PATH, SOURCE_FIELDS, SOURCE_ORIGIN, type EsHit } from '../src/data/kbhAdapter.ts';
+import {
+  buildMeta,
+  normalizeHit,
+  SEARCH_PATH,
+  SOURCE_FIELDS,
+  SOURCE_ORIGIN,
+  type EsHit,
+} from '../src/data/kbhAdapter.ts';
 import type { CatalogFile, PhotoRecord } from '../src/data/types.ts';
 import { chromiumPath } from './chromium.ts';
 
@@ -73,11 +80,15 @@ const file = (recs: PhotoRecord[]): CatalogFile => ({
 });
 
 mkdirSync('public', { recursive: true });
-writeFileSync('public/dev-sample.json', JSON.stringify(file(records)));
+mkdirSync('fixtures', { recursive: true });
+writeFileSync('fixtures/dev-sample.json', JSON.stringify(file(records)));
 
 // Small committed sample: geolocated near Copenhagen, spread across pools and years.
 const inCph = (r: PhotoRecord) => r.lat! > 55.55 && r.lat! < 55.8 && r.lon! > 12.35 && r.lon! < 12.75;
-const small = records.filter((r) => r.lat !== undefined && inCph(r)).filter((_, i) => i % 9 === 0).slice(0, 190);
+const small = records
+  .filter((r) => r.lat !== undefined && inCph(r))
+  .filter((_, i) => i % 9 === 0)
+  .slice(0, 190);
 small.push(...records.filter((r) => r.lat === undefined).slice(0, 10));
 small.sort((a, b) => a.id.localeCompare(b.id));
 writeFileSync('public/sample.json', JSON.stringify(file(small)));

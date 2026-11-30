@@ -31,7 +31,7 @@ export const t = {
   reset: 'Reset filters',
   seenProgress: (seen: number, total: number) =>
     `Seen ${seen.toLocaleString('da-DK')} of ${total.toLocaleString('da-DK')}`,
-  results: (n: number) => `${n.toLocaleString('da-DK')} photos`,
+  results: (n: number) => `${n.toLocaleString('da-DK')} ${n === 1 ? 'photo' : 'photos'}`,
   noResults: 'No photos match these filters.',
   star: 'Star',
   unstar: 'Remove star',

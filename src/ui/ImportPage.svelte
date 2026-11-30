@@ -1,13 +1,8 @@
 <script lang="ts">
   import { clearCatalog } from '../data/catalogStore.ts';
   import { app } from '../lib/app.svelte.ts';
-  import {
-    downloadJson,
-    installCatalog,
-    loadSampleFile,
-    loaderBookmarklet,
-    readJsonFile,
-  } from '../lib/catalogActions.ts';
+  import { downloadJson, installCatalog, loadSampleFile, readJsonFile } from '../lib/catalogActions.ts';
+  import { loaderBookmarklet } from '../lib/loader.ts';
   import { t } from '../lib/strings.ts';
   import { exportUserData, mergeUserData, parseUserDataFile } from '../user/exportImport.ts';
   import { replaceUserData } from '../user/userStore.ts';

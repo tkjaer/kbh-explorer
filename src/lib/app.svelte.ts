@@ -110,7 +110,10 @@ class AppState {
 
   private syncFlags() {
     const cat = this.catalog;
-    if (!cat) return;
+    if (!cat) {
+      this.userVersion++;
+      return;
+    }
     this.seenFlags.fill(0);
     this.starFlags.fill(0);
     for (const id of this.user.seen.keys()) {
