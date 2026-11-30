@@ -54,6 +54,11 @@ export interface PhotoImage {
   /** Thumbnail pixel size, used for layout before the image loads. */
   w: number;
   h: number;
+  /**
+   * Pixel size of the full-resolution version, when the source offers it publicly (free licenses only;
+   * protected photos only have a ~2000 px watermarked version). Absent in catalogs imported before v0.2.
+   */
+  full?: { w: number; h: number };
 }
 
 export interface CatalogMeta {

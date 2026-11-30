@@ -40,7 +40,13 @@ export function validateRecord(input: unknown): PhotoRecord | null {
           .slice(0, 50)
           .map((t) => (t as string).slice(0, 200))
       : [],
-    image: { key: img.key, large: img.large, w: img.w, h: img.h },
+    image: {
+      key: img.key,
+      large: img.large,
+      w: img.w,
+      h: img.h,
+      ...(img.full ? { full: { w: img.full.w, h: img.full.h } } : {}),
+    },
   };
   const lat = num(r.lat, -90, 90);
   const lon = num(r.lon, -180, 180);
