@@ -216,7 +216,7 @@ class AppState {
   }
 
   setSort(mode: SortMode) {
-    if (mode === 'random' && this.sort === 'random') this.seed = (this.seed % 1_000_000) + 1;
+    if (mode === 'random') this.seed = Math.floor(Math.random() * 1_000_000) + 1;
     if (mode === 'dist') this.near = this.mapCenter();
     this.sort = mode;
   }

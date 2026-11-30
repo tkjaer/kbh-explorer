@@ -71,7 +71,7 @@
   function onKey(e: KeyboardEvent) {
     if (app.route !== 'explore' || !app.catalog) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const el = e.target as HTMLElement | null;
+    const el = e.target instanceof HTMLElement ? e.target : null;
     if (el?.closest('input, textarea, select, [contenteditable]')) {
       if (e.key === 'Escape') el.blur();
       return;

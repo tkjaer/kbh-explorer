@@ -11,11 +11,20 @@
   const PAD = 12;
   const OVERSCAN = 1200;
   const MAX_W = 640;
+  /**
+   * Browsers cap element heights (~33M px in Chrome), and 170k cards are ~90M px. The spacer therefore
+   * only covers a window of the virtual layout starting at `base`; it is re-based as the user nears an
+   * edge, keeping the visual position unchanged.
+   */
+  const WINDOW_PX = 8_000_000;
+  const MARGIN_PX = 1_000_000;
 
   let scroller: HTMLDivElement;
   let width = $state(600);
   let height = $state(800);
+  /** Virtual scroll position (in layout coordinates). */
   let scrollTop = $state(0);
+  let base = $state(0);
   let programmatic = false;
 
   const cardW = $derived(Math.max(200, Math.min(width - PAD * 2, MAX_W)));
@@ -60,8 +69,29 @@
     return out;
   });
 
+  /** Sets the virtual scroll position, re-basing the window when needed. */
+  function setVirtual(v: number) {
+    const total = layout.total;
+    const real = v - base;
+    const span = Math.min(WINDOW_PX, total);
+    const nearTop = base > 0 && real < MARGIN_PX;
+    const nearEnd = base + span < total && real > span - MARGIN_PX - height;
+    if (nearTop || nearEnd || real < 0 || real > span) {
+      const nb = Math.max(0, Math.min(Math.max(0, total - WINDOW_PX), Math.round(v - WINDOW_PX / 2)));
+      if (nb !== base) base = nb;
+    }
+    scrollTop = v;
+    return v - base;
+  }
+
   function onScroll() {
-    scrollTop = scroller.scrollTop;
+    const real = scroller.scrollTop;
+    const v = base + real;
+    const want = setVirtual(v);
+    if (Math.abs(want - real) > 1) {
+      programmatic = true;
+      scroller.scrollTop = want;
+    }
     if (programmatic) {
       programmatic = false;
       return;
@@ -75,12 +105,19 @@
     const p = app.positions[idx];
     if (p === undefined || p < 0 || !scroller) return;
     const target = Math.max(0, layout.off[p] - PAD);
-    if (Math.abs(scroller.scrollTop - target) > 1) {
+    if (Math.abs(base + scroller.scrollTop - target) > 1) {
       programmatic = true;
-      scroller.scrollTop = target;
-      scrollTop = target;
+      const real = setVirtual(target);
+      scroller.scrollTop = real;
     }
   }
+
+  $effect(() => {
+    const maxBase = Math.max(0, layout.total - WINDOW_PX);
+    untrack(() => {
+      if (base > maxBase) base = maxBase;
+    });
+  });
 
   $effect(() => {
     const req = app.scrollRequest;
@@ -157,14 +194,14 @@
   {#if app.catalog && !app.results.length}
     <p class="empty">{t.noResults}</p>
   {/if}
-  <div class="spacer" style:height="{layout.total + height * 0.7}px">
+  <div class="spacer" style:height="{Math.max(0, Math.min(WINDOW_PX, layout.total - base)) + height * 0.7}px">
     {#each visible as p (app.results[p])}
       {@const idx = app.results[p]}
       {@const _v = app.userVersion}
       <PhotoCard
         rec={app.catalog!.records[idx]}
         {idx}
-        top={layout.off[p]}
+        top={layout.off[p] - base}
         left={(width - cardW) / 2}
         width={cardW}
         imgHeight={layout.imgH[p]}

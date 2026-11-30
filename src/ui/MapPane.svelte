@@ -84,6 +84,9 @@
   }
 
   let dataTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastKey = '';
+  /** Bumped when user data is replaced wholesale, forcing a rebuild. */
+  let dataVersion = 0;
   function scheduleData() {
     if (dataTimer) clearTimeout(dataTimer);
     dataTimer = setTimeout(() => {
@@ -92,6 +95,16 @@
       const cat = app.catalog;
       const src = m?.getSource('photos') as GeoJSONSource | undefined;
       if (!m || !src) return;
+      // Sorting changes order but not membership: skip rebuilding the (large) GeoJSON then.
+      let sum = 0;
+      let xor = 0;
+      for (const i of app.results) {
+        sum = (sum + i) % 2_147_483_647;
+        xor ^= Math.imul(i + 1, 2654435761);
+      }
+      const key = `${cat?.size ?? 0}:${app.results.length}:${sum}:${xor}:${dataVersion}`;
+      if (key === lastKey) return;
+      lastKey = key;
       const features: Feature[] = [];
       if (cat) {
         const recs = cat.records;
@@ -224,7 +237,12 @@
       });
       offUser = app.onUserChange((indices) => {
         if (!m.getSource('photos')) return;
-        if (!indices.length) return scheduleData();
+        if (!indices.length) {
+          m.removeFeatureState({ source: 'photos' });
+          hoverFeature = -1;
+          dataVersion++;
+          return scheduleData();
+        }
         for (const i of indices) {
           m.setFeatureState({ source: 'photos', id: i }, { s: app.seenFlags[i] === 1, st: app.starFlags[i] === 1 });
         }

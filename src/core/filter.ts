@@ -96,31 +96,47 @@ export interface SortOptions {
 }
 
 /** Sorts indices in place-free fashion (returns a new array). Ties are broken by catalog order for stability. */
+const IDX_BITS = 2 ** 20;
+const MAX_Q = 2 ** 32 - 1;
+
 export function sortIndices(cat: Catalog, idx: Int32Array, o: SortOptions): Int32Array {
   const recs = cat.records;
-  const key = new Float64Array(cat.size);
+  // Pack an integer sort key and the record index into one float so a native numeric sort can be used
+  // (much faster than a comparator for ~176k entries). Ties break by index.
+  let q: (i: number) => number;
   if (o.mode === 'year' || o.mode === 'year-desc') {
-    const sign = o.mode === 'year' ? 1 : -1;
-    for (const i of idx) {
+    const desc = o.mode === 'year-desc';
+    q = (i) => {
       const r = recs[i];
-      key[i] = r.year === undefined ? Infinity : sign * (r.year * 400 + (r.month ?? 0) * 32 + (r.day ?? 0));
-    }
+      if (r.year === undefined) return MAX_Q;
+      const k = (r.year + 5000) * 400 + (r.month ?? 0) * 32 + (r.day ?? 0);
+      return desc ? 10_000 * 400 - k : k;
+    };
   } else if (o.mode === 'dist') {
     const [clon, clat] = o.center ?? [12.568, 55.676];
     const kx = Math.cos((clat * Math.PI) / 180);
-    for (const i of idx) {
+    q = (i) => {
       const r = recs[i];
-      if (r.lat === undefined || r.lon === undefined) key[i] = Infinity;
-      else {
-        const dx = (r.lon - clon) * kx;
-        const dy = r.lat - clat;
-        key[i] = dx * dx + dy * dy;
-      }
-    }
+      if (r.lat === undefined || r.lon === undefined) return MAX_Q;
+      const dx = (r.lon - clon) * kx;
+      const dy = r.lat - clat;
+      return Math.min(MAX_Q - 1, Math.round(Math.sqrt(dx * dx + dy * dy) * 1e6));
+    };
   } else {
-    for (const i of idx) key[i] = hash32(i ^ hash32(o.seed));
+    const s = hash32(o.seed);
+    q = (i) => hash32(i ^ s);
   }
-  return idx.slice().sort((a, b) => key[a] - key[b] || a - b);
+  if (cat.size > IDX_BITS) {
+    const key = new Float64Array(cat.size);
+    for (const i of idx) key[i] = q(i);
+    return idx.slice().sort((a, b) => key[a] - key[b] || a - b);
+  }
+  const packed = new Float64Array(idx.length);
+  for (let p = 0; p < idx.length; p++) packed[p] = q(idx[p]) * IDX_BITS + idx[p];
+  packed.sort();
+  const out = new Int32Array(idx.length);
+  for (let p = 0; p < packed.length; p++) out[p] = packed[p] % IDX_BITS;
+  return out;
 }
 
 export interface DecadeBucket {
