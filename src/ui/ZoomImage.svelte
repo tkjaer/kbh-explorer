@@ -1,5 +1,12 @@
 <script lang="ts" module>
-  import { WheelClassifier, WheelSwipe } from '../core/zoom.ts';
+  import { WheelClassifier, WheelSwipe, canUseFull, fullPixelBudget } from '../core/zoom.ts';
+
+  /** Whether this device may decode the full-resolution version (see the decode cap in zoom.ts). */
+  export function fullAllowedHere(full: { w: number; h: number } | undefined): boolean {
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const coarsePointer = matchMedia('(pointer: coarse)').matches;
+    return canUseFull(full, fullPixelBudget({ deviceMemory: nav.deviceMemory, coarsePointer }));
+  }
 
   // Shared across photos: a swipe steps to a new photo (a new component), and that swipe's momentum must
   // not step again; the detected wheel device carries over too.
@@ -12,10 +19,8 @@
   import {
     IDENTITY,
     STEP_FACTOR,
-    canUseFull,
     clampView,
     fitSize,
-    fullPixelBudget,
     hitsImage,
     isZoomed,
     maxScale,
@@ -67,13 +72,7 @@
   let fullFailed = $state(false);
 
   const full = fullUrl(img);
-  const nav = navigator as Navigator & { deviceMemory?: number };
-  const fullOk =
-    !!full &&
-    canUseFull(
-      img.full,
-      fullPixelBudget({ deviceMemory: nav.deviceMemory, coarsePointer: matchMedia('(pointer: coarse)').matches }),
-    );
+  const fullOk = !!full && fullAllowedHere(img.full);
   /** The best version we may show (in pixels across). Large versions are ~2000 px (huge) or ~1000 px (preview) on the long side. */
   const largeLong = /preview/.test(img.large) ? 1000 : 2000;
   const largeW = img.w >= img.h ? largeLong : (largeLong * img.w) / img.h;

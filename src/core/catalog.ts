@@ -11,6 +11,8 @@ export class Catalog {
   /** kdbush over geolocated records; item i refers to record index geoIds[i]. */
   readonly geoIndex: KDBush | null;
   readonly geoIds: Int32Array;
+  /** Some record carries full-resolution info (false for catalogs imported before it was recorded). */
+  readonly hasFullInfo: boolean;
   private hay: (string | undefined)[];
   private _facets?: { districts: Counted; creators: Counted; licenses: Counted };
 
@@ -19,10 +21,13 @@ export class Catalog {
     this.meta = meta;
     this.hay = new Array(records.length);
     const geo: number[] = [];
+    let hasFull = false;
     records.forEach((r, i) => {
       this.byId.set(r.id, i);
+      if (r.image.full) hasFull = true;
       if (r.lat !== undefined && r.lon !== undefined) geo.push(i);
     });
+    this.hasFullInfo = hasFull;
     this.geoIds = Int32Array.from(geo);
     if (geo.length) {
       const index = new KDBush(geo.length);

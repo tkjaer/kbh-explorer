@@ -180,6 +180,15 @@ describe('full-resolution version', () => {
     const fi = { ...free._source.frontside_images, full: { url: IMG + 'full', width: 5000, height: 4000 } };
     expect(normalizeHit({ ...free, _source: { ...free._source, frontside_images: fi } })!.image.full).toBeUndefined();
   });
+
+  it('falls back to width_px/height_px when the full version has no size', () => {
+    const free = hits.find((h) => h._source.frontside_images?.full)!;
+    const fi = { ...free._source.frontside_images, full: { url: free._source.frontside_images!.full!.url } };
+    const src = { ...free._source, frontside_images: fi, width_px: 5760, height_px: 3840 };
+    expect(normalizeHit({ ...free, _source: src })!.image.full).toEqual({ w: 5760, h: 3840 });
+    const noSize = { ...src, width_px: undefined, height_px: undefined };
+    expect(normalizeHit({ ...free, _source: noSize })!.image.full).toBeUndefined();
+  });
 });
 
 describe('validateRecord', () => {

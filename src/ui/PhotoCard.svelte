@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Action } from 'svelte/action';
   import { knownCreators, formatDate } from '../core/credit.ts';
-  import { licenseKind } from '../core/license.ts';
+  import { licenseCategory, licenseKind } from '../core/license.ts';
   import { thumbUrl } from '../data/kbhAdapter.ts';
   import type { PhotoRecord } from '../data/types.ts';
   import { app } from '../lib/app.svelte.ts';
@@ -24,6 +24,10 @@
   const date = $derived(formatDate(rec) || t.undated);
   const who = $derived(knownCreators(rec).join(', ') || t.unknownPhotographer);
   const kind = $derived(licenseKind(rec.license));
+  const category = $derived(licenseCategory(rec.license));
+  const downloadTip = $derived(
+    category === 'protected' || category === 'unknown' ? '' : t.badgeDownload(rec.image.full, category === 'cc-by-nc'),
+  );
 
   function open() {
     app.select(idx, false);
@@ -67,6 +71,15 @@
     </div>
     <div class="sub small">
       <span class="lic {kind}" title={rec.license}>{rec.license || t.licenseEmpty}</span>
+      {#if downloadTip}<span
+          class="dl"
+          role="img"
+          title={downloadTip}
+          aria-label={downloadTip}
+          data-testid="download-badge"
+        >
+          ⬇
+        </span>{/if}
       <span>{rec.institution}</span>
       {#if rec.lat === undefined}<span class="muted">· {t.noLocation}</span>{/if}
       {#if seen}<span class="seen-badge">✓ {t.seen}</span>{/if}
@@ -163,5 +176,10 @@
   }
   .muted {
     color: var(--muted);
+  }
+  .dl {
+    color: var(--muted);
+    opacity: 0.7;
+    cursor: help;
   }
 </style>

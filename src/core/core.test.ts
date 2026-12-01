@@ -11,7 +11,7 @@ import {
   YEAR_MIN,
   type Filters,
 } from './filter.ts';
-import { FREE_LICENSES, licenseKind } from './license.ts';
+import { FREE_LICENSES, availability, licenseCategory, licenseKind } from './license.ts';
 import { DwellTracker, visibleFraction } from './seenTracker.ts';
 import { nearest } from './spatial.ts';
 import { decodeViewState, defaultViewState, encodeViewState, parseRoute } from './urlState.ts';
@@ -231,6 +231,71 @@ describe('credit', () => {
     expect(licenseKind('CC-BY-NC-SA')).toBe('cc-nc');
     expect(licenseKind('Beskyttet af ophavsret')).toBe('protected');
     expect(licenseKind('')).toBe('unknown');
+  });
+
+  it.each([
+    ['Ikke beskyttet af ophavsret - Public Domain', 'public-domain'],
+    ['Ingen kendte rettigheder', 'no-known-rights'],
+    ['CC-BY', 'cc-by'],
+    ['CC-BY-NC-SA', 'cc-by-nc'],
+    ['CC-BY-NC-ND', 'cc-by-nc'],
+    ['Beskyttet af ophavsret', 'protected'],
+    ['', 'unknown'],
+    ['CC-BYX', 'unknown'],
+    ['Something else', 'unknown'],
+  ])('licenseCategory(%j) = %s', (license, cat) => {
+    expect(licenseCategory(license)).toBe(cat);
+  });
+});
+
+describe('availability', () => {
+  const full = { w: 5760, h: 3840 };
+  const ok = { fullAllowed: true, catalogHasFull: true };
+  const rec = (license: string, f?: { w: number; h: number }) => ({ license, image: { full: f } });
+
+  it.each(['Ikke beskyttet af ophavsret - Public Domain', 'Ingen kendte rettigheder', 'CC-BY'])(
+    'offers a full-resolution download for %j',
+    (license) => {
+      expect(availability(rec(license, full), ok)).toEqual({
+        kind: 'download',
+        size: full,
+        nonCommercial: false,
+        reduced: false,
+        reimport: false,
+      });
+    },
+  );
+
+  it.each(['CC-BY-NC-SA', 'CC-BY-NC-ND'])('flags the non-commercial condition for %j', (license) => {
+    expect(availability(rec(license, full), ok)).toMatchObject({ kind: 'download', nonCommercial: true });
+  });
+
+  it('points protected photos to ordering, even if the record claims a full version', () => {
+    expect(availability(rec('Beskyttet af ophavsret'), ok)).toEqual({ kind: 'order' });
+    expect(availability(rec('Beskyttet af ophavsret', full), ok)).toEqual({ kind: 'order' });
+  });
+
+  it('claims nothing when no licence is given', () => {
+    expect(availability(rec('', full), ok)).toEqual({ kind: 'unknown' });
+  });
+
+  it('notes a reduced view when the full version is over the decode cap', () => {
+    expect(availability(rec('CC-BY', full), { ...ok, fullAllowed: false })).toMatchObject({
+      reduced: true,
+      reimport: false,
+      size: full,
+    });
+  });
+
+  it('suggests re-importing only when the whole catalog lacks full-resolution info', () => {
+    expect(availability(rec('CC-BY'), { fullAllowed: true, catalogHasFull: false })).toMatchObject({
+      kind: 'download',
+      size: undefined,
+      reduced: true,
+      reimport: true,
+    });
+    // A current catalog where this photo simply has no full version: no re-import nagging, no size claim.
+    expect(availability(rec('CC-BY'), ok)).toMatchObject({ size: undefined, reduced: false, reimport: false });
   });
 });
 

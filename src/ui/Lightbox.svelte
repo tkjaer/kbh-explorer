@@ -1,14 +1,19 @@
 <script lang="ts">
   import { creditLine, formatDate } from '../core/credit.ts';
-  import { licenseKind, licenseUrl } from '../core/license.ts';
-  import { sourceUrl } from '../data/kbhAdapter.ts';
+  import { availability, licenseKind, licenseUrl } from '../core/license.ts';
+  import { ORDER_URL, sourceUrl } from '../data/kbhAdapter.ts';
   import { app } from '../lib/app.svelte.ts';
   import { t } from '../lib/strings.ts';
-  import ZoomImage from './ZoomImage.svelte';
+  import ZoomImage, { fullAllowedHere } from './ZoomImage.svelte';
 
   const rec = $derived(app.current);
   const credit = $derived(rec ? creditLine(rec) : '');
   const kind = $derived(rec ? licenseKind(rec.license) : 'unknown');
+  const avail = $derived(
+    rec
+      ? availability(rec, { fullAllowed: fullAllowedHere(rec.image.full), catalogHasFull: !!app.catalog?.hasFullInfo })
+      : null,
+  );
   const starred = $derived(app.userVersion >= 0 && app.starFlags[app.currentIdx] === 1);
   let copied = $state(false);
 
@@ -61,6 +66,35 @@
           <a href="https://kbhbilleder.dk/rettigheder-og-brug" target="_blank" rel="noopener">{t.rightsLink}</a>
         </p>
       </div>
+
+      {#if avail}
+        <div class="avail" data-testid="availability" data-kind={avail.kind}>
+          <div class="label">{t.availability}</div>
+          {#if avail.kind === 'download'}
+            <p>
+              <span aria-hidden="true">⬇</span>
+              <a href={sourceUrl(rec)} target="_blank" rel="noopener">{t.downloadFull(avail.size)} ↗</a>
+            </p>
+            {#if avail.nonCommercial}<p class="cond">{t.downloadNonCommercial}</p>{/if}
+            {#if avail.reimport}
+              <p class="note">
+                {t.downloadReduced}
+                <a href="#/import" onclick={() => (app.lightbox = false)}>{t.downloadReimport}</a>.
+              </p>
+            {:else if avail.reduced}
+              <p class="note">{t.downloadReducedCap}</p>
+            {/if}
+          {:else if avail.kind === 'order'}
+            <p>{t.orderUnavailable}</p>
+            <p>
+              <a href={ORDER_URL} target="_blank" rel="noopener">{t.orderLink} ↗</a>
+              · <a href={sourceUrl(rec)} target="_blank" rel="noopener">{t.assetPage} ↗</a>
+            </p>
+          {:else}
+            <p><a href={sourceUrl(rec)} target="_blank" rel="noopener">{t.availabilityUnknown} ↗</a></p>
+          {/if}
+        </div>
+      {/if}
 
       {#if rec.desc}<p class="desc">{rec.desc}</p>{/if}
 
@@ -194,6 +228,26 @@
   }
   .lic.protected > a {
     color: #f99;
+  }
+  .avail {
+    margin: 12px 0;
+    padding: 8px 10px;
+    border-left: 3px solid #3a3d44;
+    font-size: 13px;
+  }
+  .avail p {
+    margin: 4px 0;
+  }
+  .avail a {
+    color: #9cf;
+  }
+  .avail .cond {
+    color: #fc9;
+    font-size: 12px;
+  }
+  .avail .note {
+    color: #aaa;
+    font-size: 12px;
   }
   .desc {
     white-space: pre-line;

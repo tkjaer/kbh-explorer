@@ -30,6 +30,13 @@ keyboard navigation.
   the zoom first, then closes.
 - **Large view** with the full image, metadata, a ready-made credit line, the license and a link to the
   original page on kbhbilleder.dk.
+- **Download & order note** in the large view, based on the license. For free photos it says "Free download
+  in full resolution (W × H) on kbhbilleder.dk" and adds the non-commercial condition for CC BY-NC. For
+  protected photos it says that download is not available and that higher resolution can be ordered from the
+  archive ([bestil-billeder](https://kbhbilleder.dk/bestil-billeder)). Photos without a stated license only
+  get a link to their page. Free photos also get a small ⬇ mark in the feed. Download links go to the
+  photo's page on kbhbilleder.dk, not to the file, so you download it there with the archive's own license
+  information.
 - **Zoom and pan** in the large view. Click to zoom in at that point; click again or double-click to reset.
   Drag to pan. See [Zoom and image resolution](#zoom-and-image-resolution).
   - **Mouse:** the scroll wheel zooms around the cursor.
@@ -105,6 +112,8 @@ a tiled viewer for very large free scans would be a small, isolated addition.
   photos use the "Fotograf: © Navn. Institution" form.
 - License notes link to [Rettigheder og brug](https://kbhbilleder.dk/rettigheder-og-brug). Photos marked
   _Beskyttet af ophavsret_ are for private viewing only; any other use needs permission.
+- kbh-explorer never downloads or offers files itself. The "Download & order" note only tells you what
+  kbhbilleder.dk offers and links to the photo's page or the archive's order page.
 - The bookmarklet names itself in its panel, is rate limited, and only needs to run occasionally.
 - The committed test fixtures ([`public/sample.json`](public/sample.json) and
   [`src/data/fixtures/raw-hits.json`](src/data/fixtures/raw-hits.json)) contain only metadata of public
