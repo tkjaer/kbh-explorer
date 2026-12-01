@@ -25,9 +25,14 @@ keyboard navigation.
   "Seen X of Y" for the current filter.
 - **Stars** for favourites.
 - **Keyboard:** `j`/`k` next/previous · `s` star · `x` mark seen and go to next · `space`/`enter` open
-  large view · `esc` close · `u` toggle unseen-only · `n` jump to nearest unseen · `/` search.
+  large view · `esc` close · `u` toggle unseen-only · `n` jump to nearest unseen · `/` search. In the large
+  view: `+`/`-` zoom · `0` reset zoom · arrow keys pan while zoomed (otherwise previous/next) · `esc` resets
+  the zoom first, then closes.
 - **Large view** with the full image, metadata, a ready-made credit line, the license and a link to the
   original page on kbhbilleder.dk.
+- **Zoom and pan** in the large view: click to zoom in at that point (click again or double-click to reset),
+  scroll wheel or trackpad pinch to zoom, drag to pan; pinch and drag on touch screens, and swipe sideways
+  for the previous/next photo when not zoomed. See [Zoom and image resolution](#zoom-and-image-resolution).
 - **Shareable URLs.** The URL hash holds the map position, filters, sort order and current photo, so a URL
   is effectively a saved search.
 - **Your data stays local.** Seen and starred photos and settings live in IndexedDB, separate from the
@@ -57,10 +62,33 @@ The rest of the app uses a small normalized record type ([`src/data/types.ts`](s
 official dump or API could replace the bookmarklet without touching the UI. Each record keeps `modified`,
 and the catalog keeps `maxModified`, so incremental refresh can be added later.
 
+## Zoom and image resolution
+
+The large view starts with the thumbnail, then shows the large version kbhbilleder.dk offers. When you zoom
+in further than that version's resolution, it swaps in a sharper one where available:
+
+- **Free photos** (public domain, CC, "Ingen kendte rettigheder") have an unwatermarked `full` version on
+  the image server. It is a JPEG made on the fly from the master scan, usually 4,000–6,000 px wide (2–4 MB),
+  so zooming shows real detail. Some scans are huge (up to ~31,000 px / 500 megapixels). To avoid running
+  out of memory, `full` is used only up to 50 megapixels (25 on phones and low-memory devices). Above that,
+  the zoom stays on the ~2,000 px version and points to kbhbilleder.dk.
+- **Copyright-protected photos** only have a watermarked version of about 2,000 px, so that is the limit.
+
+`full` sizes are part of the catalog since this feature was added. **Re-import the catalog** (or reload the
+sample) if zoom never goes beyond the large version.
+
+**Deep-zoom tiles (not used, possible follow-up).** About 4,300 records have `tilezoom_enabled`. Their
+Deep Zoom (DZI) tiles are on the Stadsarkiv tile host used by its _kildeviser_. For free photos the tiles
+have the same resolution as `full`, so they would only help with the very large scans above the decode
+limit. They are not used here because the host is undocumented and the `.dzi` descriptor has no CORS
+headers. It would also need a tiled viewer such as OpenSeadragon. Tiles of protected records would be
+unwatermarked, so a tiled viewer must be limited to free photos. If the archive endorses the tile service,
+a tiled viewer for very large free scans would be a small, isolated addition.
+
 ## Licensing, crediting and polite use
 
-- **Images are hotlinked, never copied or re-hosted.** Thumbnails, previews and large versions load directly
-  from kbhbilleder.dk's image server. The repository contains no image files.
+- **Images are hotlinked, never copied or re-hosted.** Thumbnails, previews, large and full-resolution versions
+  load directly from kbhbilleder.dk's image server. The repository contains no image files.
 - Every photo view shows the license, the photographer and institution, and a link to the original page
   (`https://kbhbilleder.dk/{collection}/{id}`).
 - The credit line follows [kbhbilleder.dk/kreditering](https://kbhbilleder.dk/kreditering), e.g.
@@ -93,6 +121,8 @@ This prototype demonstrates the following (unofficially, on top of the existing 
 | Open API / downloadable metadata dump (SQLite, GeoJSON …)                      | Not possible yet; the bookmarklet is a workaround, and the adapter layer is ready for an official dump |
 | Advanced search on specific fields                                             | Separate photographer, district and license filters combined with free text                            |
 | Better mobile view                                                             | Responsive layout with the map as a strip above the feed                                               |
+| Magnify part of a photo with a "loupe"                                         | Click, wheel or pinch to zoom anywhere in the large view                                               |
+| Better zoom, e.g. tiles to zoom very far in (as in Stadsarkivets kildeviser)   | Zoom swaps in the unwatermarked full-resolution JPEG of free photos; tiles are a possible follow-up    |
 
 Not in scope yet (later steps): collections and tours, then-and-now, viewshed queries, historical map
 layers and a "mystery location" mode.
@@ -128,9 +158,9 @@ npm run e2e        # Playwright tests against `vite preview` and public/sample.j
 
 ```
 src/data/       adapter (only place that knows kbhbilleder.dk's format), validation, catalog store, protocol
-src/core/       pure logic: catalog index, filters/sort/histogram, spatial queries, URL state, credit, seen tracking
+src/core/       pure logic: catalog index, filters/sort/histogram, spatial queries, URL state, credit, seen tracking, zoom
 src/user/       user data store (seen/stars/settings) and export/import
 src/lib/        app state (Svelte 5 runes), strings (all UI text, ready for i18n), receiver, loader bookmarklet
-src/ui/         Feed, PhotoCard, MapPane, Filters, YearRange, Lightbox, ImportPage, ReceivePage
+src/ui/         Feed, PhotoCard, MapPane, Filters, YearRange, Lightbox, ZoomImage, ImportPage, ReceivePage
 src/bookmarklet/ script injected on kbhbilleder.dk
 ```

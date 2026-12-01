@@ -1,16 +1,16 @@
 <script lang="ts">
   import { creditLine, formatDate } from '../core/credit.ts';
   import { licenseKind, licenseUrl } from '../core/license.ts';
-  import { largeUrl, sourceUrl, thumbUrl } from '../data/kbhAdapter.ts';
+  import { sourceUrl } from '../data/kbhAdapter.ts';
   import { app } from '../lib/app.svelte.ts';
   import { t } from '../lib/strings.ts';
+  import ZoomImage from './ZoomImage.svelte';
 
   const rec = $derived(app.current);
   const credit = $derived(rec ? creditLine(rec) : '');
   const kind = $derived(rec ? licenseKind(rec.license) : 'unknown');
   const starred = $derived(app.userVersion >= 0 && app.starFlags[app.currentIdx] === 1);
   let copied = $state(false);
-  let loadedLarge = $state('');
 
   async function copy() {
     await navigator.clipboard?.writeText(credit);
@@ -21,17 +21,9 @@
 
 {#if rec && app.lightbox}
   <div class="lb" role="dialog" aria-modal="true" aria-label={rec.title} data-testid="lightbox">
-    <button class="backdrop" aria-label={t.close} onclick={() => (app.lightbox = false)}></button>
     <div class="stage">
       {#key rec.id}
-        <img class="ph thumb" src={thumbUrl(rec.image)} alt="" class:hidden={loadedLarge === rec.id} />
-        <img
-          class="ph"
-          src={largeUrl(rec.image)}
-          alt={rec.title}
-          onload={() => (loadedLarge = rec.id)}
-          class:hidden={loadedLarge !== rec.id}
-        />
+        <ZoomImage {rec} onBackground={() => (app.lightbox = false)} />
       {/key}
       <button class="nav prev" aria-label={t.prev} onclick={() => app.step(-1)}>‹</button>
       <button class="nav next" aria-label={t.next} onclick={() => app.step(1)}>›</button>
@@ -116,35 +108,12 @@
     background: rgb(10 10 12 / 0.94);
     color: #eee;
   }
-  .backdrop {
-    all: unset;
-    position: absolute;
-    inset: 0;
-  }
   .stage {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     min-height: 0;
-    padding: 16px;
-    pointer-events: none;
-  }
-  .ph {
-    max-width: 100%;
-    max-height: calc(100vh - 32px);
-    object-fit: contain;
-    pointer-events: auto;
-  }
-  .ph.thumb {
-    width: min(100%, 900px);
-    filter: blur(1px);
-  }
-  .hidden {
-    display: none;
+    overflow: hidden;
   }
   .nav {
-    pointer-events: auto;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

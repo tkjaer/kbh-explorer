@@ -37,6 +37,11 @@
     "Butiksvindue"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/595830e7-e956-40e4-a590-1705f20b5150/file/id/1490404/file_version/name/full",
+     "width": 3961,
+     "height": 5585
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/595830e7-e956-40e4-a590-1705f20b5150/file/id/1490404/file_version/name/huge",
      "width": 1418,
@@ -105,6 +110,11 @@
     "Etageejendom"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/aea9e458-51ac-40ff-ad4f-ea45a698ae5f/file/id/1490422/file_version/name/full",
+     "width": 3555,
+     "height": 3591
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/aea9e458-51ac-40ff-ad4f-ea45a698ae5f/file/id/1490422/file_version/name/huge",
      "width": 1980,
@@ -171,6 +181,11 @@
     "Rørføring"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c40964fa-fa10-4e5c-82c6-5b03d68e155a/file/id/1477741/file_version/name/full",
+     "width": 3573,
+     "height": 3591
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c40964fa-fa10-4e5c-82c6-5b03d68e155a/file/id/1477741/file_version/name/huge",
      "width": 1990,
@@ -231,6 +246,11 @@
     "actionfoto"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/773e8bf1-edba-4956-916d-a9bdbea1d010/file/id/5006814/file_version/name/full",
+     "width": 1522,
+     "height": 939
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/773e8bf1-edba-4956-916d-a9bdbea1d010/file/id/5006814/file_version/name/huge",
      "width": 1522,
@@ -310,6 +330,11 @@
     "Linje 12"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2dfb11d8-881b-4b68-b7bd-62476674c18f/file/id/1490092/file_version/name/full",
+     "width": 2596,
+     "height": 1869
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2dfb11d8-881b-4b68-b7bd-62476674c18f/file/id/1490092/file_version/name/huge",
      "width": 2000,
@@ -392,6 +417,11 @@
     "Kvistvindue"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/5cd0541d-5264-4bdd-a5a7-b6e8c2ada3c9/file/id/1489721/file_version/name/full",
+     "width": 4109,
+     "height": 4936
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/5cd0541d-5264-4bdd-a5a7-b6e8c2ada3c9/file/id/1489721/file_version/name/huge",
      "width": 1665,
@@ -449,6 +479,11 @@
     "Dørgreb"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2a933612-cc36-4f48-a3c6-03dfc81601a2/file/id/1490425/file_version/name/full",
+     "width": 5639,
+     "height": 4207
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2a933612-cc36-4f48-a3c6-03dfc81601a2/file/id/1490425/file_version/name/huge",
      "width": 2000,
@@ -506,6 +541,11 @@
     "Dørgreb"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/e340f935-63c0-4987-a29b-f88c28e2b434/file/id/1490366/file_version/name/full",
+     "width": 4211,
+     "height": 5647
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/e340f935-63c0-4987-a29b-f88c28e2b434/file/id/1490366/file_version/name/huge",
      "width": 1491,
@@ -574,6 +614,11 @@
     "Bomløbet"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/dbda2266-ce11-4586-a1fa-563bf1dc4846/file/id/1490211/file_version/name/full",
+     "width": 4637,
+     "height": 2805
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/dbda2266-ce11-4586-a1fa-563bf1dc4846/file/id/1490211/file_version/name/huge",
      "width": 2000,
@@ -640,6 +685,11 @@
     "Rustning"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/34f8bf34-058b-4d20-8f08-3c84ddbec591/file/id/1490438/file_version/name/full",
+     "width": 4823,
+     "height": 4788
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/34f8bf34-058b-4d20-8f08-3c84ddbec591/file/id/1490438/file_version/name/huge",
      "width": 2000,
@@ -667,6 +717,131 @@
    "location_is_approximate": false,
    "latitude": 55.67217840630494,
    "longitude": 12.55342814264932
+  }
+ },
+ {
+  "_id": "frbarkiv-388044",
+  "_source": {
+   "id": 388044,
+   "pool_name": "Frederiksberg Stadsarkiv",
+   "pool": "frbarkiv",
+   "file_format": "jpg",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "copyright": "VISDA",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time": {
+    "year": "1861",
+    "timestamp": "1861"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Frederiksberg bysprøjte og bødkerens 2 sønner Placeret hos Bødker Haug på hjørnet af Bredegade og Allegade",
+   "street_name": "Frederiksberg Bredegade",
+   "place": "Frederiksberg",
+   "last_modified": {
+    "year": 2025,
+    "month": 11,
+    "day": 10,
+    "timestamp": "2025-11-10T16:48:12Z"
+   },
+   "tags": [
+    "Slukningskøretøj",
+    "Hestetrukken",
+    "Vognhjul",
+    "Brandslanger"
+   ],
+   "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b70046d0-7972-48db-a252-f7b93fe654e3/file/id/2369589/file_version/name/full",
+     "width": 810,
+     "height": 644
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b70046d0-7972-48db-a252-f7b93fe654e3/file/id/2369589/file_version/name/preview",
+     "width": 810,
+     "height": 644
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b70046d0-7972-48db-a252-f7b93fe654e3/file/id/2369589/file_version/name/api_500px",
+     "width": 500,
+     "height": 398
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.67772,
+   "longitude": 12.532235
+  }
+ },
+ {
+  "_id": "frbarkiv-387928",
+  "_source": {
+   "id": 387928,
+   "pool_name": "Frederiksberg Stadsarkiv",
+   "pool": "frbarkiv",
+   "file_format": "jpg",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "original_material": "Foto",
+   "creator": [
+    "Ukendt"
+   ],
+   "creation_time": {
+    "year": "1914",
+    "timestamp": "1914"
+   },
+   "creation_time_estimated": false,
+   "short_title": "Hus på Vodroffs Tværgade 6 set fra Danmarksgade",
+   "street_name": "Vodroffs Tværgade",
+   "place": "Frederiksberg",
+   "last_modified": {
+    "year": 2025,
+    "month": 11,
+    "day": 10,
+    "timestamp": "2025-11-10T16:47:32Z"
+   },
+   "tags": [
+    "Gavlmur",
+    "Fronton",
+    "Endegavl",
+    "Butiksfacade",
+    "Gavlvindue",
+    "Brolagt gade",
+    "Gadefacade",
+    "Fordakning",
+    "Dannebrogsvindue",
+    "Markise"
+   ],
+   "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/7e69286c-53e7-4559-ad10-fff9fe3dcff5/file/id/2369013/file_version/name/full",
+     "width": 810,
+     "height": 628
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/7e69286c-53e7-4559-ad10-fff9fe3dcff5/file/id/2369013/file_version/name/preview",
+     "width": 810,
+     "height": 628
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/7e69286c-53e7-4559-ad10-fff9fe3dcff5/file/id/2369013/file_version/name/api_500px",
+     "width": 500,
+     "height": 388
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Ukendt"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.676048,
+   "longitude": 12.55306
   }
  },
  {
@@ -709,6 +884,11 @@
     "Haveforening"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/093bdb6f-d3b6-4790-ac97-db3439df5e79/file/id/1480631/file_version/name/full",
+     "width": 4753,
+     "height": 3411
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/093bdb6f-d3b6-4790-ac97-db3439df5e79/file/id/1480631/file_version/name/huge",
      "width": 2000,
@@ -777,6 +957,11 @@
     "Posering"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c7bcc186-66c9-4ce9-9e16-213bebe35f73/file/id/3281250/file_version/name/full",
+     "width": 1565,
+     "height": 2530
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/c7bcc186-66c9-4ce9-9e16-213bebe35f73/file/id/3281250/file_version/name/huge",
      "width": 1237,
@@ -843,6 +1028,11 @@
     "Harsdorffs palæ"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/66ca26c9-cc30-471d-a560-38640b10227c/file/id/1490284/file_version/name/full",
+     "width": 4750,
+     "height": 3582
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/66ca26c9-cc30-471d-a560-38640b10227c/file/id/1490284/file_version/name/huge",
      "width": 2000,
@@ -916,6 +1106,11 @@
     "Harsdorffs palæ"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/95d30bd4-de00-4f8e-a572-06e64302f5dd/file/id/1490232/file_version/name/full",
+     "width": 4840,
+     "height": 3616
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/95d30bd4-de00-4f8e-a572-06e64302f5dd/file/id/1490232/file_version/name/huge",
      "width": 2000,
@@ -989,6 +1184,11 @@
     "Café Tagensborg"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2e433f4b-ed8a-4d85-9d63-4b493a707ab7/file/id/1490396/file_version/name/full",
+     "width": 5327,
+     "height": 3941
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2e433f4b-ed8a-4d85-9d63-4b493a707ab7/file/id/1490396/file_version/name/huge",
      "width": 2000,
@@ -1013,6 +1213,74 @@
    "location_is_approximate": false,
    "latitude": 55.69922374024162,
    "longitude": 12.554617310095217
+  }
+ },
+ {
+  "_id": "frbarkiv-394694",
+  "_source": {
+   "id": 394694,
+   "pool_name": "Frederiksberg Stadsarkiv",
+   "pool": "frbarkiv",
+   "file_format": "tif",
+   "license": "Ikke beskyttet af ophavsret - Public Domain",
+   "description": "Set fra Frederiksberg Allé",
+   "original_material": "Foto",
+   "creator": [
+    "Emil Stæhr (1827 - 1912)"
+   ],
+   "creation_time": {
+    "year": "1900",
+    "timestamp": "1900"
+   },
+   "creation_time_estimated": true,
+   "heading": 183.65742622726123,
+   "short_title": "Paludan Müllers Vej",
+   "street_name": "Paludan Müllers Vej",
+   "place": "Frederiksberg",
+   "last_modified": {
+    "year": 2025,
+    "month": 11,
+    "day": 10,
+    "timestamp": "2025-11-10T17:19:25Z"
+   },
+   "tags": [
+    "Kvistvindue",
+    "Gadefacade",
+    "Vognlæs",
+    "Husrække",
+    "Karnap",
+    "Hestevogn"
+   ],
+   "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/50cfc503-cb9c-4a66-888b-6b4e87449a43/file/id/2407228/file_version/name/full",
+     "width": 2905,
+     "height": 2004
+    },
+    "large": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/50cfc503-cb9c-4a66-888b-6b4e87449a43/file/id/2407228/file_version/name/huge",
+     "width": 2000,
+     "height": 1380
+    },
+    "medium": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/50cfc503-cb9c-4a66-888b-6b4e87449a43/file/id/2407228/file_version/name/preview",
+     "width": 1000,
+     "height": 690
+    },
+    "thumbnail": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/50cfc503-cb9c-4a66-888b-6b4e87449a43/file/id/2407228/file_version/name/api_500px",
+     "width": 500,
+     "height": 345
+    }
+   },
+   "creator_with_types": {
+    "Fotograf": [
+     "Emil Stæhr (1827 - 1912)"
+    ]
+   },
+   "location_is_approximate": false,
+   "latitude": 55.67373072443625,
+   "longitude": 12.542492151587794
   }
  },
  {
@@ -1060,6 +1328,11 @@
     "Farvefoto"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f63a6476-ac2c-4d4e-be48-20cdc111fa79/file/id/3298462/file_version/name/full",
+     "width": 4272,
+     "height": 2848
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f63a6476-ac2c-4d4e-be48-20cdc111fa79/file/id/3298462/file_version/name/huge",
      "width": 2000,
@@ -1084,77 +1357,6 @@
    "location_is_approximate": true,
    "latitude": 55.6769747,
    "longitude": 12.5340239
-  }
- },
- {
-  "_id": "frbarkiv-424410",
-  "_source": {
-   "id": 424410,
-   "pool_name": "Frederiksberg Stadsarkiv",
-   "pool": "frbarkiv",
-   "file_format": "jpg",
-   "license": "CC-BY",
-   "copyright": "Frederiksberg Stadsarkiv",
-   "description": "Ludvigsminde set fra Allégade",
-   "original_material": "Foto",
-   "creator": [
-    "Erik Nicolaisen Høy (1954 - )"
-   ],
-   "creation_time": {
-    "year": 2020,
-    "month": 1,
-    "day": 14,
-    "timestamp": "2020-01-14"
-   },
-   "creation_time_estimated": false,
-   "heading": 79.55216580050535,
-   "short_title": "Ludvigsminde",
-   "street_name": "Allégade",
-   "last_modified": {
-    "year": 2026,
-    "month": 5,
-    "day": 12,
-    "timestamp": "2026-05-12T11:33:00Z"
-   },
-   "tags": [
-    "Gadefacade",
-    "Portbue",
-    "Portåbning",
-    "Indhegning",
-    "Stakit",
-    "Brolægning",
-    "Mansardtag",
-    "Kvist",
-    "Gavlglug",
-    "Gavlvindue",
-    "Portlåge",
-    "Farvefoto"
-   ],
-   "frontside_images": {
-    "large": {
-     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b7206453-d1df-4fb9-8b52-6331d3a19557/file/id/3298456/file_version/name/huge",
-     "width": 2000,
-     "height": 1333
-    },
-    "medium": {
-     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b7206453-d1df-4fb9-8b52-6331d3a19557/file/id/3298456/file_version/name/preview",
-     "width": 1000,
-     "height": 667
-    },
-    "thumbnail": {
-     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/b7206453-d1df-4fb9-8b52-6331d3a19557/file/id/3298456/file_version/name/api_500px",
-     "width": 500,
-     "height": 333
-    }
-   },
-   "creator_with_types": {
-    "Fotograf": [
-     "Erik Nicolaisen Høy (1954 - )"
-    ]
-   },
-   "location_is_approximate": false,
-   "latitude": 55.677026667565,
-   "longitude": 12.533029514500775
   }
  },
  {
@@ -1212,6 +1414,11 @@
     "Karnapvindue"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2001da78-7928-48c7-95ba-3f17f47f1c91/file/id/1483289/file_version/name/full",
+     "width": 2851,
+     "height": 2892
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/2001da78-7928-48c7-95ba-3f17f47f1c91/file/id/1483289/file_version/name/huge",
      "width": 1972,
@@ -1283,6 +1490,11 @@
     "Arbejdsvogn"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/508a12ea-16c3-4b80-843d-0e08596a06bf/file/id/2397768/file_version/name/full",
+     "width": 2030,
+     "height": 1503
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/508a12ea-16c3-4b80-843d-0e08596a06bf/file/id/2397768/file_version/name/huge",
      "width": 2000,
@@ -1368,6 +1580,11 @@
     "Brolægning"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/380a1f5e-2c8b-4f95-bbff-95d22896d935/file/id/1489147/file_version/name/full",
+     "width": 3048,
+     "height": 2456
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/380a1f5e-2c8b-4f95-bbff-95d22896d935/file/id/1489147/file_version/name/huge",
      "width": 2000,
@@ -1462,6 +1679,11 @@
     "Splitflag"
    ],
    "frontside_images": {
+    "full": {
+     "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f32ec536-bc4a-4275-aba1-83302f8b82cb/file/id/1488845/file_version/name/full",
+     "width": 3608,
+     "height": 2496
+    },
     "large": {
      "url": "https://fylr.kbhbilleder.dk/api/v1/objects/uuid/f32ec536-bc4a-4275-aba1-83302f8b82cb/file/id/1488845/file_version/name/huge",
      "width": 2000,

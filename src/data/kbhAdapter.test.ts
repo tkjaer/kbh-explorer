@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import raw from './fixtures/raw-hits.json';
 import {
   buildPageQuery,
+  fullUrl,
   largeUrl,
   normalizeHit,
   parsePage,
@@ -68,6 +69,8 @@ describe('normalizeHit', () => {
     expect(thumbUrl(r.image)).toBe(IMG + 'api_500px');
     expect(largeUrl(r.image)).toBe(IMG + 'huge_watermark');
     expect(r.image).toMatchObject({ w: 387, h: 500 });
+    expect(r.image.full).toBeUndefined();
+    expect(fullUrl(r.image)).toBeNull();
   });
 
   it('falls back from large to medium to thumbnail', () => {
@@ -158,6 +161,27 @@ describe('sourceUrl', () => {
   });
 });
 
+describe('full-resolution version', () => {
+  it('is recorded for free photos with an unwatermarked large version', () => {
+    const free = hits.map(normalizeHit).find((r) => r?.image.full)!;
+    expect(free.image.large).toMatch(/^(huge|preview)$/);
+    expect(fullUrl(free.image)).toMatch(/\/file_version\/name\/full$/);
+    expect(free.image.full!.w).toBeGreaterThan(0);
+  });
+
+  it('is never recorded for watermarked photos, even if the source lists one', () => {
+    const fi = { ...protectedHit._source.frontside_images, full: { url: IMG + 'full', width: 5000, height: 4000 } };
+    const r = normalizeHit({ ...protectedHit, _source: { ...protectedHit._source, frontside_images: fi } })!;
+    expect(r.image.full).toBeUndefined();
+  });
+
+  it('ignores a full version belonging to another file', () => {
+    const free = hits.find((h) => h._source.frontside_images?.full)!;
+    const fi = { ...free._source.frontside_images, full: { url: IMG + 'full', width: 5000, height: 4000 } };
+    expect(normalizeHit({ ...free, _source: { ...free._source, frontside_images: fi } })!.image.full).toBeUndefined();
+  });
+});
+
 describe('validateRecord', () => {
   it('rejects bad shapes and strips unknown keys', () => {
     const good = normalizeHit(protectedHit)!;
@@ -165,6 +189,12 @@ describe('validateRecord', () => {
     expect(validateRecord({ ...good, id: 'other-1' })).toBeNull();
     expect(validateRecord({ ...good, image: { ...good.image, key: '../../evil' } })).toBeNull();
     expect(validateRecord({ ...good, image: { ...good.image, large: 'full' } })).toBeNull();
+    // A full version is only valid alongside an unwatermarked large version.
+    expect(validateRecord({ ...good, image: { ...good.image, full: { w: 10, h: 10 } } })).toBeNull();
+    const free = { ...good, image: { ...good.image, large: 'huge' } };
+    expect(validateRecord({ ...free, image: { ...free.image, full: { w: 10, h: -1 } } })).toBeNull();
+    const ok = validateRecord({ ...free, image: { ...free.image, full: { w: 10, h: 20, x: 1 } } })!;
+    expect(ok.image.full).toEqual({ w: 10, h: 20 });
     const extra = validateRecord({ ...good, evil: '<script>', lat: 'x' }) as unknown as Record<string, unknown>;
     expect(extra.evil).toBeUndefined();
     expect(extra.lat).toBeUndefined();

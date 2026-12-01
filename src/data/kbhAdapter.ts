@@ -11,6 +11,10 @@ const IMAGE_BASE = 'https://fylr.kbhbilleder.dk/api/v1/objects/uuid/';
 const IMAGE_KEY_RE = /^[0-9a-f-]{36}\/file\/id\/\d+$/;
 const IMAGE_VERSIONS = ['huge_watermark', 'huge', 'preview_watermark', 'preview', 'api_500px'] as const;
 const THUMB_VERSION = 'api_500px';
+/** Full-resolution JPEG (fylr converts TIFF masters on the fly). Only served for free-licensed photos. */
+const FULL_VERSION = 'full';
+/** Unwatermarked versions: if the large version is one of these, the photo is free to use. */
+const FREE_VERSIONS = new Set(['huge', 'preview']);
 
 export const MAX_DESC = 300;
 export const MAX_TAGS = 20;
@@ -42,6 +46,7 @@ export const SOURCE_FIELDS = [
   'place',
   'tags',
   'frontside_images.thumbnail',
+  'frontside_images.full',
   'frontside_images.medium',
   'frontside_images.medium_watermarked',
   'frontside_images.large',
@@ -167,6 +172,8 @@ function imageKey(url: string | undefined): { key: string; version: string } | u
   return { key: m[1], version: m[2] };
 }
 
+const isPositiveInt = (n: unknown): n is number => Number.isInteger(n) && (n as number) > 0;
+
 function normalizeImage(fi: EsSource['frontside_images']): PhotoImage | undefined {
   if (!fi) return undefined;
   const thumb = fi.thumbnail;
@@ -175,7 +182,14 @@ function normalizeImage(fi: EsSource['frontside_images']): PhotoImage | undefine
   for (const name of ['large_watermarked', 'large', 'medium_watermarked', 'medium'] as const) {
     const k = imageKey(fi[name]?.url);
     if (k && k.key === t.key && (IMAGE_VERSIONS as readonly string[]).includes(k.version)) {
-      return { key: t.key, large: k.version, w: thumb.width, h: thumb.height };
+      const img: PhotoImage = { key: t.key, large: k.version, w: thumb.width, h: thumb.height };
+      const f = imageKey(fi.full?.url);
+      const fw = fi.full?.width;
+      const fh = fi.full?.height;
+      if (FREE_VERSIONS.has(k.version) && f?.key === t.key && f.version === FULL_VERSION) {
+        if (isPositiveInt(fw) && isPositiveInt(fh)) img.full = { w: fw, h: fh };
+      }
+      return img;
     }
   }
   return { key: t.key, large: THUMB_VERSION, w: thumb.width, h: thumb.height };
@@ -272,6 +286,11 @@ export function largeUrl(img: PhotoImage): string {
   return `${IMAGE_BASE}${img.key}/file_version/name/${img.large}`;
 }
 
+/** Full-resolution JPEG, or null when the source doesn't offer one publicly. */
+export function fullUrl(img: PhotoImage): string | null {
+  return img.full ? `${IMAGE_BASE}${img.key}/file_version/name/${FULL_VERSION}` : null;
+}
+
 /** Link to the photo's own page at the source. */
 export function sourceUrl(rec: Pick<PhotoRecord, 'id' | 'pool'>): string {
   const n = rec.id.slice(rec.pool.length + 1);
@@ -288,7 +307,9 @@ export function isValidImage(img: unknown): img is PhotoImage {
     Number.isFinite(i.w) &&
     Number.isFinite(i.h) &&
     i.w > 0 &&
-    i.h > 0
+    i.h > 0 &&
+    (i.full === undefined ||
+      (FREE_VERSIONS.has(i.large) && !!i.full && isPositiveInt(i.full.w) && isPositiveInt(i.full.h)))
   );
 }
 
