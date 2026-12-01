@@ -11,6 +11,7 @@ import {
   type SortMode,
 } from '../core/filter.ts';
 import { nearest } from '../core/spatial.ts';
+import { isWheelMode, type WheelDevice, type WheelMode } from '../core/zoom.ts';
 import { defaultViewState, encodeViewState, type MapView, type Route, type ViewState } from '../core/urlState.ts';
 import type { CatalogMeta, PhotoRecord } from '../data/types.ts';
 import { putSeen, putSetting, setStar, type UserData } from '../user/userStore.ts';
@@ -44,6 +45,9 @@ class AppState {
   lightbox = $state(false);
   /** Key handler of the open large view (zoom/pan); returns true when it consumed the key. Non-reactive. */
   lightboxKeys: ((key: string) => boolean) | null = null;
+  /** What plain scrolling does in the large view (user setting), and the input device last detected. */
+  wheelMode = $state<WheelMode>('auto');
+  wheelDevice = $state<WheelDevice | null>(null);
   filtersOpen = $state(false);
   /** Feed watches this to scroll a record into view. */
   scrollRequest = $state.raw<{ idx: number; n: number }>({ idx: -1, n: 0 });
@@ -98,6 +102,7 @@ class AppState {
 
   setUserData(d: UserData) {
     this.user = d;
+    this.wheelMode = isWheelMode(d.settings.wheelMode) ? d.settings.wheelMode : 'auto';
     this.syncFlags();
   }
 
@@ -266,6 +271,12 @@ class AppState {
 
   hash(): string {
     return encodeViewState(this.viewState());
+  }
+
+  setWheelMode(mode: WheelMode) {
+    this.wheelMode = mode;
+    this.user.settings.wheelMode = mode;
+    void putSetting('wheelMode', mode);
   }
 
   saveLastView(hash: string) {

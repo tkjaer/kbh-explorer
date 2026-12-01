@@ -51,7 +51,16 @@ export const t = {
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
   zoomReset: 'Reset zoom',
-  zoomHint: 'Click or scroll to zoom',
+  zoomHint: 'Click, pinch or scroll to zoom',
+  zoomedHint: 'Drag (or two-finger scroll on a trackpad) to move · pinch, wheel or Ctrl/⌘ + scroll to zoom',
+  wheelModeLabel: (mode: 'auto' | 'zoom' | 'pan', device: 'mouse' | 'trackpad' | null) =>
+    mode === 'auto' ? `Scroll: auto${device ? ` (${device})` : ''}` : `Scroll: ${mode}`,
+  wheelModeTitle: (mode: 'auto' | 'zoom' | 'pan') =>
+    ({
+      auto: 'Scrolling: auto. A mouse wheel zooms; trackpad two-finger scrolling moves the zoomed photo. Click to always zoom.',
+      zoom: 'Scrolling always zooms. Click to make it move the zoomed photo instead.',
+      pan: 'Scrolling moves the zoomed photo (Ctrl/⌘ + scroll or pinch zooms). Click to detect mouse or trackpad automatically.',
+    })[mode],
   zoomFull: 'full resolution',
   zoomLargest: 'largest version available',
   zoomLoadingFull: 'Loading full resolution…',
@@ -67,7 +76,7 @@ export const t = {
   },
   rightsLink: 'Rights & use (kbhbilleder.dk)',
   keyboardHelp:
-    'j/k next/prev · s star · x seen & next · space open · u unseen-only · n nearest unseen · esc close · +/− zoom · 0 reset zoom · arrows pan when zoomed',
+    'j/k next/prev · s star · x seen & next · space open · u unseen-only · n nearest unseen · esc close · +/− zoom · 0 reset zoom · arrows pan when zoomed. Mouse: click or wheel to zoom, drag to move. Trackpad: pinch to zoom, two-finger scroll to move, swipe sideways for prev/next. Double-click resets; the “Scroll” button switches what scrolling does.',
   welcomeTitle: 'Explore historical Copenhagen photos',
   welcomeBody:
     'kbh-explorer is a personal, unofficial tool for browsing the ~176,000 photos on kbhbilleder.dk with a scroll feed, a map, filters and "seen" tracking. Your browser keeps a local copy of the photo metadata; images are always loaded directly from kbhbilleder.dk.',

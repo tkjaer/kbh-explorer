@@ -30,9 +30,18 @@ keyboard navigation.
   the zoom first, then closes.
 - **Large view** with the full image, metadata, a ready-made credit line, the license and a link to the
   original page on kbhbilleder.dk.
-- **Zoom and pan** in the large view: click to zoom in at that point (click again or double-click to reset),
-  scroll wheel or trackpad pinch to zoom, drag to pan; pinch and drag on touch screens, and swipe sideways
-  for the previous/next photo when not zoomed. See [Zoom and image resolution](#zoom-and-image-resolution).
+- **Zoom and pan** in the large view. Click to zoom in at that point; click again or double-click to reset.
+  Drag to pan. See [Zoom and image resolution](#zoom-and-image-resolution).
+  - **Mouse:** the scroll wheel zooms around the cursor.
+  - **Trackpad:** pinch to zoom, two-finger scroll to pan while zoomed (it does nothing when not zoomed), and
+    a sideways two-finger swipe goes to the previous/next photo when not zoomed (one photo per swipe, also
+    with macOS scroll momentum).
+  - `Ctrl`/`⌘` + scroll always zooms. **Touch screens:** pinch to zoom, drag to pan, swipe sideways for
+    previous/next.
+  - Mouse wheel and trackpad are told apart per scroll gesture, from the size, direction and rate of the
+    wheel events (similar to MapLibre's heuristic). If the guess is wrong, the small **Scroll** button in the
+    top-right corner of the large view switches between _auto_ (shows the detected device), _zoom_ and _pan_.
+    The choice is saved with your settings and included in the data export.
 - **Shareable URLs.** The URL hash holds the map position, filters, sort order and current photo, so a URL
   is effectively a saved search.
 - **Your data stays local.** Seen and starred photos and settings live in IndexedDB, separate from the

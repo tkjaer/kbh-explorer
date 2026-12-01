@@ -1,3 +1,12 @@
+<script lang="ts" module>
+  import { WheelClassifier, WheelSwipe } from '../core/zoom.ts';
+
+  // Shared across photos: a swipe steps to a new photo (a new component), and that swipe's momentum must
+  // not step again; the detected wheel device carries over too.
+  const swipe = new WheelSwipe();
+  const wheelDevice = new WheelClassifier();
+</script>
+
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
   import {
@@ -15,6 +24,11 @@
     pinch,
     toggleAt,
     wheelFactor,
+    wheelIntent,
+    WHEEL_MODES,
+    WHEEL_PENDING_MS,
+    type WheelDevice,
+    wheelPixels,
     zoomBy,
     zoomTo,
     type ZoomBox,
@@ -93,13 +107,16 @@
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.addEventListener('gesturestart', onGestureStart);
     stage.addEventListener('gesturechange', onGestureChange);
+    stage.addEventListener('gestureend', onGestureEnd);
     app.lightboxKeys = onKey;
     return () => {
       ro.disconnect();
       stage.removeEventListener('wheel', onWheel);
       stage.removeEventListener('gesturestart', onGestureStart);
       stage.removeEventListener('gesturechange', onGestureChange);
+      stage.removeEventListener('gestureend', onGestureEnd);
       if (app.lightboxKeys === onKey) app.lightboxKeys = null;
+      clearTimeout(heldTimer);
     };
   });
 
@@ -274,20 +291,67 @@
     else onBackground();
   }
 
+  // Mouse wheel and ctrl/cmd + wheel zoom. Trackpad: pinch (ctrl + wheel) zooms, two-finger scroll pans
+  // while zoomed, and a horizontal two-finger swipe steps between photos when not zoomed. The scroll toggle
+  // can force plain scrolling to zoom or pan when the device is guessed wrong.
+  type WheelInput = { dx: number; dy: number; ctrlKey: boolean; metaKey: boolean; p: [number, number]; now: number };
+  // First event of a gesture whose device is not clear yet; applied once the classifier decides.
+  let held: WheelInput | null = null;
+  let heldTimer: ReturnType<typeof setTimeout> | undefined;
+
   function onWheel(e: WheelEvent) {
-    e.preventDefault();
+    const now = e.timeStamp || performance.now();
+    const [dx, dy] = wheelPixels(e, vw || innerWidth, vh || innerHeight);
+    const input: WheelInput = { dx, dy, ctrlKey: e.ctrlKey, metaKey: e.metaKey, p: rel(e.clientX, e.clientY), now };
+    const device = wheelDevice.classify(e, now);
+    if (!device) {
+      e.preventDefault();
+      held = input;
+      clearTimeout(heldTimer);
+      heldTimer = setTimeout(() => flushHeld(wheelDevice.timeout()), WHEEL_PENDING_MS);
+      return;
+    }
+    flushHeld(device);
+    // Let vertical scrolling through when it does nothing here (it scrolls the info panel in the narrow
+    // layout), but keep horizontal swipes from triggering the browser's back/forward navigation.
+    if (wheelIntent(e, device, app.wheelMode, zoomed) !== 'idle' || Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+    applyWheel(input, device);
+  }
+
+  function flushHeld(device: WheelDevice) {
+    clearTimeout(heldTimer);
+    const h = held;
+    held = null;
+    if (h) applyWheel(h, device);
+  }
+
+  function applyWheel(w: WheelInput, device: WheelDevice) {
+    app.wheelDevice = device;
+    const intent = wheelIntent(w, device, app.wheelMode, zoomed);
+    if (intent === 'idle') {
+      if (gesture) return;
+      const dir = swipe.push(w.dx, w.dy, w.now);
+      if (dir) app.step(dir);
+      return;
+    }
+    swipe.lock(w.now);
     if (gesture) return;
     animate = false;
-    const [px, py] = rel(e.clientX, e.clientY);
-    view = zoomBy(view, box, wheelFactor(e.deltaY, e.deltaMode, e.ctrlKey), px, py);
+    if (intent === 'pan') view = panBy(view, box, -w.dx, -w.dy);
+    else if (!safariPinch) view = zoomBy(view, box, wheelFactor(w.dy, device), w.p[0], w.p[1]);
   }
 
   // Safari (macOS) reports trackpad pinches as gesture events instead of ctrl+wheel.
   type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number };
+  // Preventing them also stops Safari's own page zoom. While one is active, ctrl + wheel events (if any) are
+  // ignored so the pinch is not applied twice.
   let gesture0: { v0: ZoomView; p: [number, number] } | null = null;
+  let safariPinch = false;
   function onGestureStart(ev: Event) {
     const e = ev as GestureEvent;
     e.preventDefault();
+    safariPinch = true;
+    swipe.lock(e.timeStamp || performance.now());
     gesture0 = pointers.size ? null : { v0: view, p: rel(e.clientX, e.clientY) };
   }
   function onGestureChange(ev: Event) {
@@ -296,6 +360,11 @@
     if (!gesture0 || pointers.size) return;
     animate = false;
     view = zoomTo(gesture0.v0, box, gesture0.v0.s * e.scale, gesture0.p[0], gesture0.p[1]);
+  }
+  function onGestureEnd(ev: Event) {
+    ev.preventDefault();
+    safariPinch = false;
+    gesture0 = null;
   }
 
   const imgW = $derived(view.s * box.fw);
@@ -341,7 +410,7 @@
   <button onclick={zoomOut} disabled={!zoomed} aria-label={t.zoomOut} title="{t.zoomOut} (−)">−</button>
   <button onclick={zoomIn} disabled={view.s >= box.max - 0.001} aria-label={t.zoomIn} title="{t.zoomIn} (+)">+</button>
   <button onclick={reset} disabled={!zoomed} aria-label={t.zoomReset} title="{t.zoomReset} (0)">⟲</button>
-  <span class="zinfo" data-testid="zoom-info">
+  <span class="zinfo" data-testid="zoom-info" title={zoomed ? t.zoomedHint : t.zoomHint}>
     {#if loadingFull}
       {t.zoomLoadingFull}
     {:else if zoomed}
@@ -353,6 +422,17 @@
   {#if zoomed && fullTooBig}<span class="zinfo">· {t.zoomTooBig}</span>{/if}
 </div>
 
+<button
+  class="wheelmode"
+  onclick={() => app.setWheelMode(WHEEL_MODES[(WHEEL_MODES.indexOf(app.wheelMode) + 1) % WHEEL_MODES.length])}
+  title={t.wheelModeTitle(app.wheelMode)}
+  aria-label={t.wheelModeTitle(app.wheelMode)}
+  data-testid="wheel-mode"
+  data-mode={app.wheelMode}
+>
+  {t.wheelModeLabel(app.wheelMode, app.wheelDevice)}
+</button>
+
 <style>
   .zstage {
     position: absolute;
@@ -362,6 +442,7 @@
     user-select: none;
     -webkit-user-select: none;
     cursor: zoom-in;
+    overscroll-behavior: contain;
   }
   .zstage.zoomed {
     touch-action: none;
@@ -422,6 +503,37 @@
   .zbar button:disabled {
     opacity: 0.35;
     cursor: default;
+  }
+  .zbar,
+  .wheelmode {
+    opacity: 0.65;
+    transition: opacity 0.15s;
+  }
+  .zbar:hover,
+  .zbar:focus-within,
+  .wheelmode:hover,
+  .wheelmode:focus-visible {
+    opacity: 1;
+  }
+  .wheelmode {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 11px;
+    padding: 4px 9px;
+    border: 0;
+    border-radius: 12px;
+    background: rgb(0 0 0 / 0.55);
+    color: #ddd;
+    cursor: pointer;
+  }
+  .wheelmode:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .wheelmode {
+      display: none;
+    }
   }
   .zinfo {
     padding: 0 4px;
