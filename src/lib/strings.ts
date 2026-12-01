@@ -75,6 +75,21 @@ export const t = {
     unknown: 'License not stated. Check the original page before use.',
   },
   rightsLink: 'Rights & use (kbhbilleder.dk)',
+  availability: 'Download & order',
+  downloadFull: (size?: { w: number; h: number }) =>
+    size
+      ? `Free download in full resolution (${size.w} × ${size.h}) on kbhbilleder.dk`
+      : 'Free download on kbhbilleder.dk',
+  downloadNonCommercial: 'Non-commercial use only (CC BY-NC); credit required.',
+  downloadReduced: 'This view is reduced.',
+  downloadReducedCap: 'This view is reduced; the full version is too large to show on this device.',
+  downloadReimport: 'Re-import the catalog to enable full-resolution zoom',
+  orderUnavailable: 'Download not available. Higher resolution can be ordered from the archive.',
+  orderLink: 'Order images (kbhbilleder.dk)',
+  assetPage: 'Photo page on kbhbilleder.dk',
+  availabilityUnknown: 'See the photo page on kbhbilleder.dk for download and usage options.',
+  badgeDownload: (size?: { w: number; h: number }, nonCommercial = false) =>
+    `${size ? `Free full-resolution download (${size.w} × ${size.h})` : 'Free download'} on kbhbilleder.dk${nonCommercial ? ' · non-commercial use only' : ''}`,
   keyboardHelp:
     'j/k next/prev · s star · x seen & next · space open · u unseen-only · n nearest unseen · esc close · +/− zoom · 0 reset zoom · arrows pan when zoomed. Mouse: click or wheel to zoom, drag to move. Trackpad: pinch to zoom, two-finger scroll to move, swipe sideways for prev/next. Double-click resets; the “Scroll” button switches what scrolling does.',
   welcomeTitle: 'Explore historical Copenhagen photos',

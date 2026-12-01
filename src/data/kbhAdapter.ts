@@ -45,6 +45,8 @@ export const SOURCE_FIELDS = [
   'street_name',
   'place',
   'tags',
+  'width_px',
+  'height_px',
   'frontside_images.thumbnail',
   'frontside_images.full',
   'frontside_images.medium',
@@ -93,6 +95,9 @@ export interface EsSource {
   place?: string;
   tags?: string[];
   frontside_images?: Record<string, EsImage | undefined>;
+  /** Pixel size of the master file; used when the `full` version lacks its own size. */
+  width_px?: number;
+  height_px?: number;
   last_modified?: EsDate;
 }
 export interface EsHit {
@@ -174,7 +179,8 @@ function imageKey(url: string | undefined): { key: string; version: string } | u
 
 const isPositiveInt = (n: unknown): n is number => Number.isInteger(n) && (n as number) > 0;
 
-function normalizeImage(fi: EsSource['frontside_images']): PhotoImage | undefined {
+function normalizeImage(s: EsSource): PhotoImage | undefined {
+  const fi = s.frontside_images;
   if (!fi) return undefined;
   const thumb = fi.thumbnail;
   const t = imageKey(thumb?.url);
@@ -184,8 +190,9 @@ function normalizeImage(fi: EsSource['frontside_images']): PhotoImage | undefine
     if (k && k.key === t.key && (IMAGE_VERSIONS as readonly string[]).includes(k.version)) {
       const img: PhotoImage = { key: t.key, large: k.version, w: thumb.width, h: thumb.height };
       const f = imageKey(fi.full?.url);
-      const fw = fi.full?.width;
-      const fh = fi.full?.height;
+      const hasSize = isPositiveInt(fi.full?.width) && isPositiveInt(fi.full?.height);
+      const fw = hasSize ? fi.full?.width : s.width_px;
+      const fh = hasSize ? fi.full?.height : s.height_px;
       if (FREE_VERSIONS.has(k.version) && f?.key === t.key && f.version === FULL_VERSION) {
         if (isPositiveInt(fw) && isPositiveInt(fh)) img.full = { w: fw, h: fh };
       }
@@ -224,7 +231,7 @@ export function normalizeHit(hit: EsHit): PhotoRecord | null {
   if (!s || typeof s.id !== 'number' || typeof s.pool !== 'string' || !s.pool) return null;
   if (s.original_material && EXCLUDED_MATERIALS.has(s.original_material)) return null;
   if (s.file_format && EXCLUDED_FORMATS.has(s.file_format.toLowerCase())) return null;
-  const image = normalizeImage(s.frontside_images);
+  const image = normalizeImage(s);
   if (!image) return null;
 
   const rec: PhotoRecord = {
@@ -290,6 +297,9 @@ export function largeUrl(img: PhotoImage): string {
 export function fullUrl(img: PhotoImage): string | null {
   return img.full ? `${IMAGE_BASE}${img.key}/file_version/name/${FULL_VERSION}` : null;
 }
+
+/** The archive's page for ordering higher-resolution copies of protected photos. */
+export const ORDER_URL = `${SOURCE_ORIGIN}/bestil-billeder`;
 
 /** Link to the photo's own page at the source. */
 export function sourceUrl(rec: Pick<PhotoRecord, 'id' | 'pool'>): string {
